@@ -294,6 +294,24 @@ wired up as its kind before (into the sprite lists in `src/sprites.js`)
 and its code in `src/art/` deleted with its fallbacks; the delivery test
 fails until it is.
 
+- [ ] Batch 32, the logo (`LOGO` in `src/art/logo.js`, drawn in code
+      from the game's font blown up four times): `logo` 272×67, one
+      frame, its origin the top left, placed centred on the title
+      screen 26 px from the top, over the backdrop, with the tagline
+      under it and the menu from row 166; no larger, or the title
+      screen no longer fits. BLENKE HUSIS over & URINJAKTEN, centred,
+      in big arcade lettering of the late 1980s: the top line in the
+      hi-vis yellows (`hivis_4` to `hivis_2` down each letter), the
+      bottom in the urine yellows (`urine_4` to `urine_2`), an `ink`
+      outline and a `blue_2` drop shadow, as now, but drawn as letters
+      rather than a font blown up: bevelled, shaded and lit from the
+      top left, with a glint or two. It may play on the game, sparingly:
+      the police's peaked cap on the B, a drop for a dot, the & as a
+      sample cup, as long as both lines read at a glance. Transparent
+      round the lettering. Only the logo: the game over's heading, the
+      world cards' VÄRLD n and the high scores' tag letters stay drawn
+      in code from the font, as their text varies.
+
 - [ ] Batch 30, the small town's low houses (Västerhaninge's backdrop,
       `smalltown`; `src/art/lowrise.js`): `low_flats` 320×64, a
       background layer as `flats` (factor 0.25, top on row 96, wrapping
@@ -362,7 +380,9 @@ fails until it is.
       `blue_1`, `blue_2`, `purple_1`, `purple_2` for the dark; `urine_3`,
       `urine_4` for lamplight and lit windows; `purple_4`, `slime_4`,
       `hivis_3`, `red_4` for neon). Characters keep their daylight
-      colours, as in world 1.
+      colours, as in world 1. Batches 23–27, drawn by the factory
+      2026-11-19, approved by the owner on their review pages
+      2026-11-27: to be delivered; 28 and 29 still to be drawn.
   - Batch 23, the city's backdrop (`city` and `dawn` in `BACKDROPS`;
     `src/art/city.js`), as the other layers (one sprite per layer,
     wrapping sideways, its bottom row the fill): `night_sky` 192×216
