@@ -51,7 +51,10 @@ still applies.
   title ("BANA 2: …", shown as it starts and heading its report) is
   numbered there from its place in the order,
   with its `place` (or its `name`, which the HUD shows). A station's name
-  board (`9`) shows the level's `stationName`. A level sets its
+  board (`9`) shows the level's `stationName`; a club's neon sign
+  (`neonSign`) shows the `text` its own cast entry gives (`{ type:
+  'neonSign', col, row, text: 'JAZZ' }`, a few letters to fit), and the
+  editor keeps it in the cast as written. A level sets its
   clock (`time`, in seconds; a level of the game gets `clockFor(width)` from
   `src/level.js`, 0.75 s a tile to the nearest ten, and a test holds it so), its song (`music`, an id in
   `src/music/index.js`; a test holds every level to one, and every level of the game to a song of its own), its backdrop (`backdrop`, one of

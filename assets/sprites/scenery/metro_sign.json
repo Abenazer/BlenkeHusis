@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "metro_sign": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 18,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 18,
+        "h": 41
+      },
+      "pivot": {
+        "x": 0.05555555555555555,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 41
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "metro_sign.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 20,
+      "h": 43
+    },
+    "scale": "1",
+    "sprite": "metro_sign",
+    "category": "scenery",
+    "playback": {}
+  }
+}

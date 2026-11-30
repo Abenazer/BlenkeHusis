@@ -4,11 +4,13 @@
 // period's own: a newsstand kiosk, a carpet rack, a mailbox, a bike rack,
 // a moped, a Volvo, an election hut (the parties' or the 1980
 // referendum's), a milk stand, a flagpole and a shopping trolley;
-// Tungelsta IF's football goal and banner; a club's velvet rope and a
-// police van.
+// Tungelsta IF's football goal and banner; and the city's at night: a
+// club's velvet rope and neon sign, a police van, a hot dog stand, a
+// taxi, a night bus, the tunnelbana's sign and graffiti.
 // Each stands in a level's cast, on the bottom of the tile at its column
 // and row, its left edge at the tile's left edge; it is drawn behind everyone and stops nothing. A
-// named piece (the name board) shows the level's `stationName`. Pure: no
+// named piece (the name board) shows the level's `stationName`, a
+// lettered one (the neon sign) the `text` its cast entry gives. Pure: no
 // DOM.
 export const SCENERY = {
   busStop: { width: 48, height: 40 },
@@ -39,13 +41,20 @@ export const SCENERY = {
   // The sign on the roof of Fornborgs Färg och Parfym in Skogås centrum,
   // its orange castle tower by the name.
   fornborgSign: { width: 96, height: 32 },
-  // The velvet rope at a club's door on Stureplan, drawn in code until
-  // delivered (art/velvetrope.js).
+  // The velvet rope at a club's door on Stureplan.
   velvetRope: { width: 40, height: 16 },
   // World 2's police van, a 1990s piketbuss, where world 1 parks a police
-  // car past the filling station; drawn in code until delivered
-  // (art/policevan.js).
+  // car past the filling station.
   policeVan: { width: 64, height: 32 },
+  neonSign: { width: 64, height: 20, lettered: true },
+  hotdogStand: { width: 48, height: 40 },
+  taxi: { width: 56, height: 24 },
+  nightBus: { width: 96, height: 39 },
+  metroSign: { width: 16, height: 40 },
+  // Laid on a wall, not standing on anything: two of tags, one a piece.
+  graffitiTags: { width: 48, height: 22, onWall: true },
+  graffitiThrowup: { width: 48, height: 21, onWall: true },
+  graffitiPiece: { width: 48, height: 23, onWall: true },
 };
 
 // Where a piece standing at col, row is drawn: its top left corner; a
@@ -54,5 +63,5 @@ export function createScenery(type, col, row, tile, text = null) {
   const piece = SCENERY[type];
   if (!piece) throw new Error(`Unknown scenery type '${type}'`);
   const placed = { type, x: col * tile, y: (row + 1) * tile - piece.height, w: piece.width, h: piece.height };
-  return piece.named ? { ...placed, text } : placed;
+  return piece.named || piece.lettered ? { ...placed, text } : placed;
 }

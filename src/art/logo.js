@@ -1,24 +1,16 @@
-// Big arcade lettering: the title screen's logo, BLENKE HUSIS over &
-// URINJAKTEN, the game over's heading and the high scores' tag letters,
-// made from the game's own font
-// blown up, with bands of colour down each letter, a dark outline and a
-// drop shadow, the way arcade titles were. Drawn in code until the asset
-// factory delivers a logo. Pure: no DOM.
+// Big arcade lettering, in the logo's look (the asset factory's sheet):
+// the game over's heading, a world card's number and the high scores' tag
+// letters, made from the game's own font blown up, with bands of colour
+// down each letter, a dark outline and a drop shadow, the way arcade
+// titles were; drawn in code, as their text varies. Pure: no DOM.
 import { colour } from '../palette.js';
 import { createImage, getPixel, setPixel, stamp } from '../pixels.js';
 import { TAG_LETTERS } from '../highscores.js';
 import { ABOVE, CAP_HEIGHT, textImage } from './font.js';
 
-export const LOGO_SCALE = 4;
-const LINES = [
-  { text: 'BLENKE HUSIS', bands: ['hivis_4', 'hivis_4', 'hivis_3', 'hivis_3', 'hivis_3', 'hivis_2', 'hivis_2'] },
-  { text: '& URINJAKTEN', bands: ['urine_4', 'urine_4', 'urine_3', 'urine_3', 'urine_3', 'urine_2', 'urine_2'] },
-];
 const OUTLINE = 'ink';
 const SHADOW = 'blue_2';
 const SHADOW_OFFSET = 2;
-// Rows between the two lines' outlines.
-const LINE_GAP = 3;
 // Room around the letters for the outline, and below and right for the
 // shadow.
 const BORDER = 1;
@@ -84,21 +76,6 @@ function outlined(image) {
   }
   return stamp(result, shape, 0, 0);
 }
-
-function makeLogo() {
-  const lines = LINES.map(({ text, bands }) => bigText(text, LOGO_SCALE, bands));
-  const width = Math.max(...lines.map((line) => line.width));
-  const height = lines.reduce((sum, line) => sum + line.height, 0) + LINE_GAP * (lines.length - 1);
-  const logo = createImage(width, height);
-  let top = 0;
-  for (const line of lines) {
-    stamp(logo, line, Math.floor((width - line.width) / 2), top);
-    top += line.height + LINE_GAP;
-  }
-  return logo;
-}
-
-export const LOGO = makeLogo();
 
 export const GAME_OVER_SCALE = 3;
 export const GAME_OVER_HEADING = bigText('SPELET ÄR SLUT', GAME_OVER_SCALE, ['red_4', 'red_4', 'red_3', 'red_3', 'red_3', 'red_2', 'red_2']);

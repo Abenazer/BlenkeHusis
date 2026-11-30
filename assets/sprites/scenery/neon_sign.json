@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "neon_sign": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 66,
+        "h": 21
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 66,
+        "h": 21
+      },
+      "sourceSize": {
+        "w": 66,
+        "h": 21
+      },
+      "pivot": {
+        "x": 0.015151515151515152,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 21
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "neon_sign.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 68,
+      "h": 23
+    },
+    "scale": "1",
+    "sprite": "neon_sign",
+    "category": "scenery",
+    "playback": {}
+  }
+}

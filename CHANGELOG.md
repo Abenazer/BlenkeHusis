@@ -15,6 +15,12 @@ uses [Semantic Versioning](https://semver.org/).
 - Nattstan's new BANA 4 is Tunnelbanan at one in the morning, the last train north: down the escalator at Medborgarplatsen, along the platform past buskers to test and the live track, through the unlit tunnel riding the last train over the rails, out at Slussen and over the bridge across Söderström and a train parked on it, through Gamla stan's station, and down into T-Centralen's lower hall, where the head of the metro's guards waits. A mouse to test, and a jungle track.
 - Nattstan's new BANA 7 is Polishuset at Kronoberg at three in the morning, where the young from the raves were brought for their tests: down from Kronobergsparken, in at the front desk, along two floors of corridors with the evidence room hidden at the end of one, through the waiting room of the brought-in to test, up the lift to the remand prison's exercise yards on the roof, and down to the courtyard and the police doctor. The police's own sniffer dog to test, and a trip-hop song. Nattstan now has eight levels, and Finnboda varv is BANA 8.
 - Finishing Nattstan brings up the rave commission's own year's report for 1997, which closes by making the unit permanent, and its levels end with a 1990s police van parked past the filling station.
+- Nattstan's streets have more of the night city: neon signs over Stureplan's club, Gamla stan's jazz cellar and Götgatan's rock bar, a taxi in Birger Jarlsgatan's queue, a night bus at Medborgarplatsen, hot dog stands, the tunnelbana's signs at its stations, and a tagger's work on the platform at Slussen.
+
+### Changed
+
+- All of Nattstan is drawn by the asset factory now: the city's sky, skyline and stone houses and the dawn over Finnboda varv, every tile by night, Plattan's triangles, the cobbles and the tunnelbana's tiles, the escalators, the velvet rope and the police van, and every enemy, boss and citizen there.
+- The animals to test in every level, the singing brothers in Västerhaninge and the small town's low houses behind it are drawn by the asset factory now, and so is the title screen's logo, its letters bevelled.
 
 ### Fixed
 
@@ -23,6 +29,7 @@ uses [Semantic Versioning](https://semver.org/).
 
 ### Development
 
+- Asset factory batches 23–32 and three more night tiles delivered and wired up: night tiles by their own sheets (`NIGHT_TILE_SPRITES`, a test holds every night level to tiles that have one), the escalator, the neon sign lettered by its cast entry's `text` (kept in the editor's cast), the city's new scenery in the editor's palette, the logo laid out by `LOGO_SIZE`; every code-drawn stand-in, `NIGHT_COLOURS` and `src/art/drawn.js` deleted. `TODO.md` has no open art orders.
 - `TODO.md` orders the title screen's logo from the asset factory (batch 32) and records batches 23–27 as approved for delivery.
 - `AGENTS.md` keeps only what the code can't say: the file tour and the feature summary are gone, the level rules moved to `.claude/rules/levels.md` (loaded only for level work), and its test rule is the owner's: the related tests, the whole suite at a release.
 - Finnboda varv's dancers, heron, rave commission's chief and dawn sky, and world 2's police van, are drawn in code until the asset factory delivers them; each world names its year's report's heading and closing line and its finish's police vehicle.

@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "low_flats": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 320,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "origin": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "low_flats.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 322,
+      "h": 66
+    },
+    "scale": "1",
+    "sprite": "low_flats",
+    "category": "backgrounds",
+    "playback": {}
+  }
+}

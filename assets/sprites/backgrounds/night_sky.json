@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "night_sky": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 192,
+        "h": 216
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 216
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 216
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "origin": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "night_sky.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 194,
+      "h": 218
+    },
+    "scale": "1",
+    "sprite": "night_sky",
+    "category": "backgrounds",
+    "playback": {}
+  }
+}

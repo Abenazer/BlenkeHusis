@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "velvet_rope": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 42,
+        "h": 17
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 42,
+        "h": 17
+      },
+      "sourceSize": {
+        "w": 42,
+        "h": 17
+      },
+      "pivot": {
+        "x": 0.023809523809523808,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 17
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "velvet_rope.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 44,
+      "h": 19
+    },
+    "scale": "1",
+    "sprite": "velvet_rope",
+    "category": "scenery",
+    "playback": {}
+  }
+}

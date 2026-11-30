@@ -19,22 +19,18 @@
 // to where its far edge lands. Pieces then meet without seams, keep their
 // shape as the view scrolls (each only ever takes one of two sizes), and
 // everything is placed by the same rule.
-import { BACKGROUND_LAYERS, DRAWN_LAYERS, HORIZON } from './art/backgrounds.js';
-import { MATERIAL_ART } from './art/materials.js';
-import { DRAWN_CITIZENS, DRAWN_ENEMIES, DRAWN_PROJECTILES, DRAWN_SCENERY } from './art/drawn.js';
+import { BACKGROUND_LAYERS, HORIZON } from './art/backgrounds.js';
 import { ditherImage, FADE_LEVELS, fadeImage } from './art/cover.js';
 import { BOSS_PIPS } from './art/enemies.js';
-import { ESCALATOR_ART, RAIL_HEIGHT } from './art/escalator.js';
-import { escalatorSteps, surfaceAt } from './escalators.js';
+import { escalatorSteps, RAIL_HEIGHT, surfaceAt } from './escalators.js';
 import { BLOCK, DARK_LEVELS, darkTiles, lightsOf } from './darkness.js';
 import { LINE_HEIGHT, textImage, textWidth } from './art/font.js';
 import { GLOW_FPS, glowFrames } from './art/glow.js';
-import { NIGHT_COLOURS } from './art/night.js';
 import { beamArt, wornLooks } from './art/props.js';
-import { stationSign } from './art/board.js';
+import { neonSign, stationSign } from './art/board.js';
 import { TOUCH_ART, TURN_ART } from './art/touch.js';
 import { HOSE_TOP, HOUSE_LEFT, needleStep, STATION_ART } from './art/station.js';
-import { GAME_OVER_HEADING, LOGO, TAG_LETTER_ART, worldHeading } from './art/logo.js';
+import { GAME_OVER_HEADING, TAG_LETTER_ART, worldHeading } from './art/logo.js';
 import { WORLDS } from './levels/index.js';
 import { SPEAKER_OFF, VOLUME_BARS } from './art/sound.js';
 import { DEFEATED_TIME } from './ai.js';
@@ -58,7 +54,7 @@ import { SCENERY } from './scenery.js';
 import { screenLayout, tagImageName, turnLayout } from './screens.js';
 import { fadeOver, irisOver } from './transitions.js';
 import { PROJECTILES } from './projectiles.js';
-import { backgroundFrame, characterLook, checkpointLook, citizenLook, EFFECT_SPRITES, effectLook, enemyLook, goalLook, HUD_SPRITES, ITEM_HUD_LOOKS, leakLook, MANIFEST, onlyFrame, projectileLook, sceneryLook, sheetFrames, SPRITES_PATH, TILE_SPRITES, tileLook } from './sprites.js';
+import { backgroundFrame, characterLook, checkpointLook, citizenLook, EFFECT_SPRITES, effectLook, enemyLook, goalLook, HUD_SPRITES, ITEM_HUD_LOOKS, leakLook, MANIFEST, NIGHT_TILE_SPRITES, onlyFrame, projectileLook, sceneryLook, sheetFrames, SPRITES_PATH, TILE_SPRITES, tileLook } from './sprites.js';
 import { actionTarget, BUMP_TIME, POPUP_TIME } from './world.js';
 
 // Items bob gently where they float, never below their resting place: this
@@ -190,56 +186,31 @@ function playerLook(sheet) {
   return { frames, ...characterLook(description) };
 }
 
-// Each tile's pictures as tileImageFor uses them, from its sheet.
+// Each tile's pictures as tileImageFor uses them, from its sheet; what
+// a secret room's walls show added: a secret wall is the brick wall it
+// hides in, secret asphalt is asphalt, top and fill alike.
+function withSecrets(looks) {
+  return { ...looks, [SECRET_WALL]: { top: looks.B.fill }, [SECRET_ASPHALT]: looks.A };
+}
+
+function tileLookOf(sheet, char) {
+  const frames = sheetFrames(sheet.description);
+  const { top, fill, fps } = tileLook(sheet.description, isSolid(char));
+  const cut = (names) => names?.map((name) => cutFrame(sheet.image, frameOf(sheet, frames, name), false));
+  return { top: cut(top), fill: cut(fill), fps };
+}
+
 function tileLooks(sheets) {
-  const looks = Object.fromEntries(Object.values(TILE_SPRITES).map((char) => {
-    const sheet = needed(sheets[char], `the tile '${char}'`);
-    const frames = sheetFrames(sheet.description);
-    const { top, fill, fps } = tileLook(sheet.description, isSolid(char));
-    const cut = (names) => names?.map((name) => cutFrame(sheet.image, frameOf(sheet, frames, name), false));
-    return [char, { top: cut(top), fill: cut(fill), fps }];
-  }));
-  // World 2's materials, drawn in code until batch 24 delivers them.
-  for (const [char, art] of Object.entries(MATERIAL_ART)) looks[char] = { top: art.top.map(toCanvas), fill: art.fill.map(toCanvas) };
-  // A secret room's wall is the brick wall it hides in; secret asphalt is
-  // asphalt, top and fill alike.
-  looks[SECRET_WALL] = { top: looks.B.fill };
-  looks[SECRET_ASPHALT] = looks.A;
-  return looks;
+  return withSecrets(Object.fromEntries(Object.values(TILE_SPRITES).map((char) => [char, tileLookOf(needed(sheets[char], `the tile '${char}'`), char)])));
 }
 
-// A picture in the night's colours (art/night.js): each pixel's palette
-// colour turned to its night colour.
-function nightCanvas(source) {
-  const canvas = document.createElement('canvas');
-  canvas.width = source.width;
-  canvas.height = source.height;
-  // Read back here and again for the fringe.
-  const context = canvas.getContext('2d', { willReadFrequently: true });
-  context.drawImage(source, 0, 0);
-  const image = context.getImageData(0, 0, canvas.width, canvas.height);
-  const { data } = image;
-  const hex = (value) => value.toString(16).padStart(2, '0');
-  for (let i = 0; i < data.length; i += 4) {
-    if (data[i + 3] === 0) continue;
-    const night = NIGHT_COLOURS[`#${hex(data[i])}${hex(data[i + 1])}${hex(data[i + 2])}`];
-    if (!night) throw new Error(`A tile has a colour outside the palette: rgb(${data[i]}, ${data[i + 1]}, ${data[i + 2]})`);
-    data.set([1, 3, 5].map((at) => parseInt(night.slice(at, at + 2), 16)), i);
-  }
-  context.putImageData(image, 0, 0);
-  return canvas;
-}
-
-// The tiles as a night level shows them, in the night's colours until the
-// asset factory delivers their night sheets. A picture two looks share
-// (the secret wall's brick) stays shared, as the fringes are found by it.
-function nightTileLooks(tiles) {
-  const made = new Map();
-  const night = (canvas) => {
-    if (!made.has(canvas)) made.set(canvas, nightCanvas(canvas));
-    return made.get(canvas);
-  };
-  return mapValues(tiles, (look) => ({ ...look, top: look.top?.map(night), fill: look.fill?.map(night) }));
+// The tiles as a night level shows them, from their night sheets; a tile
+// with none (no night level has one: a test holds it so) keeps its day
+// look.
+function nightTileLooks(sheets, day) {
+  const looks = { ...day };
+  for (const char of Object.values(NIGHT_TILE_SPRITES)) looks[char] = tileLookOf(needed(sheets[char], `the night tile '${char}'`), char);
+  return withSecrets(looks);
 }
 
 // The tiles a level is drawn with: by night or by day.
@@ -292,9 +263,6 @@ function leakFrames(sheet) {
 // frame facing both ways.
 function citizenLooks(sheets) {
   return Object.fromEntries(Object.keys(CITIZENS).map((type) => {
-    const drawn = DRAWN_CITIZENS[type];
-    const playedDrawn = ({ frames, fps }) => ({ frames: frames.map(drawnFacingBoth), fps });
-    if (drawn) return [type, { stand: playedDrawn(drawn.stand), wave: playedDrawn(drawn.wave) }];
     const sheet = needed(sheets[type], `the citizen ${type}`);
     const frames = sheetFrames(sheet.description);
     const played = ({ frames: names, fps }) => ({ frames: names.map((name) => facingBoth(sheet, frameOf(sheet, frames, name))), fps });
@@ -333,11 +301,28 @@ function pixelsOf(canvas) {
   return fromRgba(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
 }
 
+// The escalator's step and a tile's side panel and handrail, each as it
+// rises to the right and mirrored, rising to the left.
+function escalatorLook(sheets) {
+  const look = (part) => {
+    const { description, image } = needed(sheets[part], `the escalator's ${part}`);
+    const frame = sheetFrames(description)[onlyFrame(description)];
+    return { right: cutFrame(image, frame, false), left: cutFrame(image, frame, true) };
+  };
+  return { step: look('step'), side: look('side') };
+}
+
 // The blank name board each level's station name is written on, as
 // pixels (a pixel's margin round the board), and the point it is placed
 // by.
 function boardLook(sheet) {
   const { image, originX, originY } = singleLook(sheet, "the station's name board");
+  return { blank: pixelsOf(image), originX, originY };
+}
+
+// The blank neon sign a club's name is lit on.
+function neonLook(sheet) {
+  const { image, originX, originY } = singleLook(sheet, 'the neon sign');
   return { blank: pixelsOf(image), originX, originY };
 }
 
@@ -361,15 +346,8 @@ function beamLook() {
 
 // Each enemy type's looks, one per colour variant: { move: [frame], act:
 // frame or null, defeated: frame }, each frame facing both ways.
-// A frame drawn in code (art/drawn.js) as facingBoth gives a sheet's.
-function drawnFacingBoth({ image, originX, originY }) {
-  return { right: toCanvas(image), left: toCanvas(mirrored(image)), width: image.width, originX, originY };
-}
-
 function enemyLooks(sheets) {
   return Object.fromEntries(Object.entries(ENEMIES).map(([type, enemy]) => [type, Array.from({ length: enemy.variants ?? 1 }, (_, variant) => {
-    const drawn = DRAWN_ENEMIES[type]?.[variant];
-    if (drawn) return { move: drawn.move.map(drawnFacingBoth), act: drawn.act && drawnFacingBoth(drawn.act), defeated: drawnFacingBoth(drawn.defeated) };
     const sheet = needed(sheets[type]?.[variant], `the enemy ${type} (variant ${variant})`);
     const frames = sheetFrames(sheet.description);
     const { move, act, defeated } = enemyLook(sheet.description);
@@ -382,8 +360,6 @@ function enemyLooks(sheets) {
 // frame facing both ways, placed by its middle.
 function projectileLooks(sheets) {
   return Object.fromEntries(Object.keys(PROJECTILES).map((type) => {
-    const drawn = DRAWN_PROJECTILES[type];
-    if (drawn) return [type, { fps: drawn.fps, frames: drawn.frames.map(drawnFacingBoth) }];
     const sheet = needed(sheets[type], `the projectile ${type}`);
     const frames = sheetFrames(sheet.description);
     const { frames: names, fps } = projectileLook(sheet.description);
@@ -421,12 +397,10 @@ function iconLooks(sheets, items) {
 
 // Each piece of scenery as frames played at fps (one, still, for most),
 // each placed by the origin the factory gave it. The station's name board
-// is drawn with each level's name on it instead (boardLook); a piece not
-// yet delivered is drawn in code (DRAWN_SCENERY).
+// is drawn with each level's name on it instead (boardLook), a club's
+// neon sign with its own (neonLook).
 function sceneryLooks(sheets) {
-  return Object.fromEntries(Object.entries(SCENERY).filter(([, piece]) => !piece.named).map(([type]) => {
-    const drawn = DRAWN_SCENERY[type];
-    if (drawn) return [type, { fps: drawn.fps, frames: drawn.frames.map(({ image, originX, originY }) => ({ image: toCanvas(image), originX, originY })) }];
+  return Object.fromEntries(Object.entries(SCENERY).filter(([, piece]) => !piece.named && !piece.lettered).map(([type]) => {
     const sheet = needed(sheets[type], `the scenery ${type}`);
     const frames = sheetFrames(sheet.description);
     const { frames: names, fps } = sceneryLook(sheet.description, type);
@@ -462,7 +436,6 @@ function backdropLooks(sheets, horizon) {
 // Each layer from its sheet.
 function backgroundLayers(sheets, horizon) {
   const layers = BACKGROUND_LAYERS.map((layer) => {
-    if (DRAWN_LAYERS[layer.name]) return { ...layer, canvas: toCanvas(DRAWN_LAYERS[layer.name]) };
     const sheet = needed(sheets[layer.name], `the backdrop layer ${layer.name}`);
     return { ...layer, canvas: cutFrame(sheet.image, backgroundFrame(sheet.description), false) };
   });
@@ -471,15 +444,15 @@ function backgroundLayers(sheets, horizon) {
 }
 
 // sprites: the sheets sheets.js has loaded, { player, checkpoint, goal,
-// sign, stationSign, platform, leak, horizon, props: { type }, citizens:
+// sign, stationSign, neonSign, platform, leak, horizon, logo, props: { type }, citizens:
 // { type }, station: { part }, effects: { name }, tiles: { char },
-// enemies: { type: [by variant] }, enemyExtras: { name }, projectiles:
+// nightTiles: { char }, escalator: { part }, enemies: { type: [by variant] }, enemyExtras: { name }, projectiles:
 // { type }, scenery: { type }, backgrounds: { layer }, items: { type },
 // hud: { sprite } }, each { description, image }. Every picture the game
 // draws must be there, but those drawn in code.
 export function createRenderer(sprites) {
   const tiles = tileLooks(sprites.tiles);
-  const nightTiles = nightTileLooks(tiles);
+  const nightTiles = nightTileLooks(sprites.nightTiles, tiles);
   const items = itemLooks(sprites.items, sprites.hud);
   return {
     tiles,
@@ -487,7 +460,7 @@ export function createRenderer(sprites) {
     fringes: new Map([...fringeLooks(tiles), ...fringeLooks(nightTiles)]),
     leak: leakFrames(sprites.leak),
     platform: singleLook(sprites.platform, 'the moving platform'),
-    escalator: { step: mapValues(ESCALATOR_ART.step, toCanvas), piece: mapValues(ESCALATOR_ART.piece, toCanvas) },
+    escalator: escalatorLook(sprites.escalator),
     // A dark passage's cover at each level: a whole tile, and a block.
     dark: {
       tiles: Array.from({ length: DARK_LEVELS + 1 }, (_, level) => toCanvas(ditherImage(TILE, TILE, level))),
@@ -506,6 +479,8 @@ export function createRenderer(sprites) {
     scenery: sceneryLooks(sprites.scenery),
     board: boardLook(sprites.stationSign),
     named: new Map(),
+    neon: neonLook(sprites.neonSign),
+    lettered: new Map(),
     checkpoint: landmarkCheckpoint(sprites.checkpoint),
     goal: landmarkGoal(sprites.goal),
     station: {
@@ -520,7 +495,7 @@ export function createRenderer(sprites) {
     effects: effectLooks(sprites.effects),
     icons: iconLooks(sprites.hud, items),
     images: {
-      logo: toCanvas(LOGO),
+      logo: singleLook(sprites.logo, 'the logo').image,
       gameOver: toCanvas(GAME_OVER_HEADING),
       ...Object.fromEntries(WORLDS.map((world) => [`world${world.number}`, toCanvas(worldHeading(world.number))])),
       speakerOff: toCanvas(SPEAKER_OFF),
@@ -748,7 +723,7 @@ function drawEscalators(ctx, renderer, world, time, camX, camY, view) {
     const image = renderer.escalator.step[side];
     for (const step of escalatorSteps(escalator, time)) drawInWorld(ctx, image, step.x, step.y, camX, camY, view);
     ctx.restore();
-    const piece = renderer.escalator.piece[side];
+    const piece = renderer.escalator.side[side];
     for (let x = escalator.x; x < escalator.x + escalator.w; x += TILE) {
       // The tile's top: where the slope is highest across it.
       const top = Math.min(surfaceAt(escalator, x), surfaceAt(escalator, x + TILE));
@@ -942,13 +917,31 @@ export function stationSignLook(renderer, name) {
   return renderer.named.get(name);
 }
 
+// A club's neon sign with its name lit on it, made the first time it is
+// drawn; the level editor draws its signs with it too.
+export function neonSignLook(renderer, text) {
+  if (!renderer.lettered.has(text)) {
+    const { blank, originX, originY } = renderer.neon;
+    renderer.lettered.set(text, { image: toCanvas(neonSign(text, blank)), originX, originY });
+  }
+  return renderer.lettered.get(text);
+}
+
+// The look of a piece of scenery that carries text: a station's board or
+// a club's neon sign; null for any other.
+export function letteredLook(renderer, type, text) {
+  if (SCENERY[type].named) return stationSignLook(renderer, text);
+  if (SCENERY[type].lettered) return neonSignLook(renderer, text);
+  return null;
+}
+
 // Scenery stands still (a flag waves), behind everything else in the
 // world. Each piece stands with its origin on the bottom left corner of
 // its place; one whose sheet is missing isn't drawn.
 function drawScenery(ctx, renderer, world, time, camX, camY, view) {
   for (const piece of world.scenery) {
     const played = renderer.scenery[piece.type];
-    const look = SCENERY[piece.type].named ? stationSignLook(renderer, piece.text ?? '') : played && frameAt(played.frames, played.fps, time);
+    const look = letteredLook(renderer, piece.type, piece.text ?? '') ?? (played && frameAt(played.frames, played.fps, time));
     if (!look) continue;
     drawInWorld(ctx, look.image, piece.x - look.originX, piece.y + piece.h - look.originY, camX, camY, view);
   }

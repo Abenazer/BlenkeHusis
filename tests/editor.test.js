@@ -216,6 +216,14 @@ test('the cast is drawn into the rows while editing, and written out as a cast a
   assert.match(levelSource(draft), /  cast: \[\n    \{ type: 'bench', col: 3, row: 2 \},\n    \{ type: 'pensioner', col: 7, row: 2 \},\n/);
 });
 
+test('a neon sign keeps its text: the editor leaves it in the cast and writes it out', () => {
+  const draft = townDraft([{ type: 'neonSign', col: 3, row: 2, text: 'JAZZ' }]);
+  assert.deepEqual(draft.cast, [{ type: 'neonSign', col: 3, row: 2, text: 'JAZZ' }]);
+  assert.equal(castChar('neonSign'), undefined);
+  assert.deepEqual(toDefinition(draft).cast, [{ type: 'neonSign', col: 3, row: 2, text: 'JAZZ' }]);
+  assert.match(levelSource(draft), /\{ type: 'neonSign', col: 3, row: 2, text: 'JAZZ' \}/);
+});
+
 test('the cast is written out from the top row down, left to right, as the rows are read', () => {
   const draft = townDraft([{ type: 'bench', col: 9, row: 2 }, { type: 'streetLamp', col: 4, row: 2 }, { type: 'flagpole', col: 8, row: 0 }]);
   assert.deepEqual(toDefinition(draft).cast.map((member) => member.type), ['flagpole', 'streetLamp', 'bench']);

@@ -5,13 +5,12 @@
 // and how it changes is model.js; this is only the page around it.
 import { BACKDROPS, DEFAULT_BACKDROP } from '../../src/backdrop.js';
 import { TILE } from '../../src/config.js';
-import { RAIL_HEIGHT } from '../../src/art/escalator.js';
-import { ESCALATOR_CHARS } from '../../src/escalators.js';
+import { ESCALATOR_CHARS, RAIL_HEIGHT } from '../../src/escalators.js';
 import { castKind, DARK, isSecret } from '../../src/level.js';
 import { findLevel, LEVELS, TRY_LEVELS } from '../../src/levels/index.js';
 import { SONGS } from '../../src/music/index.js';
 import { colour } from '../../src/palette.js';
-import { createRenderer, stationSignLook, tileImageFor } from '../../src/render.js';
+import { createRenderer, letteredLook, stationSignLook, tileImageFor } from '../../src/render.js';
 import { SCENERY } from '../../src/scenery.js';
 import { loadSprites } from '../../src/sheets.js';
 import { levelReport } from '../levelstats.js';
@@ -101,13 +100,13 @@ function placed(char, col, row) {
 }
 
 // The picture of a thing of this kind and type where it stands.
-function lookOf(kind, type, col, row) {
+function lookOf(kind, type, col, row, text = '') {
   if (kind === 'item') return standing(renderer.items[type], col, row);
   if (kind === 'enemy' || kind === 'citizen') return standingCharacter(kind, type, col, row);
   if (kind === 'prop') return standing(renderer.props[type], col, row);
   if (kind === 'scenery') {
     // A piece drawn only by its sheet has no look while the sheet is missing.
-    const look = SCENERY[type].named ? stationSignLook(renderer, state.draft?.meta.stationName || 'STATION') : renderer.scenery[type]?.frames[0];
+    const look = SCENERY[type].named ? stationSignLook(renderer, state.draft?.meta.stationName || 'STATION') : letteredLook(renderer, type, text) ?? renderer.scenery[type]?.frames[0];
     if (!look) return null;
     return { image: look.image, x: col * TILE - look.originX, y: (row + 1) * TILE - look.originY };
   }
@@ -118,7 +117,7 @@ function lookOf(kind, type, col, row) {
     const rows = state.draft?.rows ?? [];
     const char = Object.keys(ESCALATOR_CHARS).find((key) => ESCALATOR_CHARS[key] === type);
     const left = rows[row - 1]?.[col - 1] === char || rows[row + 1]?.[col + 1] === char;
-    return { image: renderer.escalator.piece[left ? 'left' : 'right'], x: col * TILE, y: row * TILE - RAIL_HEIGHT, arrow: type };
+    return { image: renderer.escalator.side[left ? 'left' : 'right'], x: col * TILE, y: row * TILE - RAIL_HEIGHT, arrow: type };
   }
   if (type === 'start') {
     const { frames, animations } = renderer.player;
@@ -237,7 +236,7 @@ function draw() {
 }
 
 // The cast members the draft couldn't write into the rows (two in one
-// cell, say), faint: the editor leaves them as they are, but for moving
+// cell, say, or a neon sign with its text), faint: the editor leaves them as they are, but for moving
 // them with their columns. They stand where the game puts them.
 function drawCast(ctx) {
   const { draft } = state;
@@ -247,7 +246,7 @@ function drawCast(ctx) {
     const kind = castKind(type);
     const marker = state.check.level.markers.find((candidate) => candidate.col === col && candidate[kind] === type && (row === undefined || candidate.row === row));
     if (!marker) continue;
-    const look = lookOf(kind, type, marker.col, marker.row);
+    const look = lookOf(kind, type, marker.col, marker.row, marker.text);
     if (look) ctx.drawImage(look.image, Math.round(look.x), Math.round(look.y));
   }
   ctx.globalAlpha = 1;

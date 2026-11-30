@@ -11,12 +11,16 @@ import {
   EFFECT_SPRITES,
   ENEMY_EXTRA_SPRITES,
   ENEMY_SPRITES,
+  ESCALATOR_SPRITES,
   GOAL_SPRITE,
   HORIZON_SPRITE,
   HUD_SPRITES,
   ITEM_SPRITES,
   LEAK_SPRITE,
+  LOGO_SPRITE,
   MANIFEST,
+  NEON_SIGN_SPRITE,
+  NIGHT_TILE_SPRITES,
   PLATFORM_SPRITE,
   PLAYER_SPRITE,
   PROJECTILE_SPRITES,
@@ -44,9 +48,9 @@ async function loadImage(url) {
 }
 
 // The asset factory's sheets, by what they replace: { player, checkpoint,
-// goal, sign, stationSign, platform, leak, horizon, props: { type },
+// goal, sign, stationSign, neonSign, platform, leak, horizon, logo, props: { type },
 // citizens: { type }, station: { part }, effects: { name }, tiles:
-// { char }, enemies: { type: [by variant] }, enemyExtras: { name },
+// { char }, nightTiles: { char }, escalator: { part }, enemies: { type: [by variant] }, enemyExtras: { name },
 // projectiles: { type }, scenery: { type }, backgrounds: { layer }, items:
 // { type }, hud: { sprite } }, each { description, image }. The game has
 // no other pictures of what the factory draws, so a delivery that fails
@@ -54,7 +58,7 @@ async function loadImage(url) {
 // the way from the page to the repo's root ('' for the game, '../' for a
 // page in tools/).
 export async function loadSprites(base = '') {
-  const sprites = { player: null, checkpoint: null, goal: null, sign: null, stationSign: null, platform: null, leak: null, horizon: null, props: {}, citizens: {}, station: {}, effects: {}, tiles: {}, enemies: {}, enemyExtras: {}, projectiles: {}, scenery: {}, backgrounds: {}, items: {}, hud: {} };
+  const sprites = { player: null, checkpoint: null, goal: null, sign: null, stationSign: null, neonSign: null, platform: null, leak: null, horizon: null, logo: null, props: {}, citizens: {}, station: {}, effects: {}, tiles: {}, nightTiles: {}, escalator: {}, enemies: {}, enemyExtras: {}, projectiles: {}, scenery: {}, backgrounds: {}, items: {}, hud: {} };
   const sheets = deliveredSheets(await fetchJson(`${base}${SPRITES_PATH}/${MANIFEST}`));
   const failed = [];
   await Promise.all(sheets.map(async (sheet) => {
@@ -69,13 +73,17 @@ export async function loadSprites(base = '') {
       else if (sheet.sprite === GOAL_SPRITE) sprites.goal = { description, image };
       else if (sheet.sprite === SIGN_SPRITE) sprites.sign = { description, image };
       else if (sheet.sprite === STATION_SIGN_SPRITE) sprites.stationSign = { description, image };
+      else if (sheet.sprite === NEON_SIGN_SPRITE) sprites.neonSign = { description, image };
       else if (sheet.sprite === PLATFORM_SPRITE) sprites.platform = { description, image };
       else if (sheet.sprite === LEAK_SPRITE) sprites.leak = { description, image };
+      else if (sheet.sprite === LOGO_SPRITE) sprites.logo = { description, image };
       else if (CITIZEN_SPRITES[sheet.sprite]) sprites.citizens[CITIZEN_SPRITES[sheet.sprite]] = { description, image };
       else if (STATION_SPRITES[sheet.sprite]) sprites.station[STATION_SPRITES[sheet.sprite]] = { description, image };
       else if (EFFECT_SPRITES[sheet.sprite]) sprites.effects[EFFECT_SPRITES[sheet.sprite]] = { description, image };
       else if (PROP_SPRITES[sheet.sprite]) sprites.props[PROP_SPRITES[sheet.sprite]] = { description, image };
       else if (TILE_SPRITES[sheet.sprite]) sprites.tiles[TILE_SPRITES[sheet.sprite]] = { description, image };
+      else if (NIGHT_TILE_SPRITES[sheet.sprite]) sprites.nightTiles[NIGHT_TILE_SPRITES[sheet.sprite]] = { description, image };
+      else if (ESCALATOR_SPRITES[sheet.sprite]) sprites.escalator[ESCALATOR_SPRITES[sheet.sprite]] = { description, image };
       else if (ENEMY_SPRITES[sheet.sprite]) {
         const { type, variant } = ENEMY_SPRITES[sheet.sprite];
         (sprites.enemies[type] ??= [])[variant] = { description, image };

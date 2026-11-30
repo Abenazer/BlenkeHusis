@@ -43,8 +43,8 @@ export const TILE_TYPES = {
   ö: { name: 'plaster', solid: true },
   å: { name: 'sheetMetal', solid: true },
   g: { name: 'glass', solid: true, seeThrough: true },
-  // World 2's, drawn in code until delivered (art/materials.js): Sergels
-  // torg's paving, cobbles and the tunnelbana's wall tiles.
+  // World 2's: Sergels torg's paving, cobbles and the tunnelbana's wall
+  // tiles.
   '*': { name: 'plattan', solid: true },
   '+': { name: 'cobbles', solid: true },
   J: { name: 'metroTiles', solid: true },
@@ -163,10 +163,14 @@ export function underMarker(line, col, tiles) {
 }
 
 // A named piece of scenery (a station's name board) shows the level's
-// stationName; one without it fails.
+// stationName; one without it fails. A lettered piece (a neon sign)
+// needs the text of its own, from its cast entry.
 function nameScenery(id, markers, stationName) {
   for (const marker of markers) {
-    if (marker.type !== 'scenery' || !SCENERY[marker.scenery].named) continue;
+    if (marker.type !== 'scenery') continue;
+    const piece = SCENERY[marker.scenery];
+    if (piece.lettered && !(typeof marker.text === 'string' && marker.text)) throw new Error(`Level ${id} has a ${marker.scenery} at column ${marker.col} without its text`);
+    if (!piece.named) continue;
     if (!stationName) throw new Error(`Level ${id} has a ${marker.scenery} but no stationName`);
     marker.text = stationName;
   }
@@ -198,7 +202,7 @@ export function castKind(type) {
 // what makes up the level. Each stands on its own row, or without one on
 // the highest floor of its column.
 function placeCast(id, cast, width, height, tiles, markers) {
-  for (const { type, col, row } of cast) {
+  for (const { type, col, row, text } of cast) {
     const kind = castKind(type);
     if (!kind) throw new Error(`Level ${id} casts an unknown character '${type}'`);
     if (!Number.isInteger(col) || col < 0 || col >= width) throw new Error(`Level ${id} casts ${type} at column ${col}, outside the level`);
@@ -206,7 +210,8 @@ function placeCast(id, cast, width, height, tiles, markers) {
     const standing = row ?? floorOf(width, height, tiles, col);
     if (standing === null) throw new Error(`Level ${id} casts ${type} at column ${col}, where there is nothing to stand on`);
     if (isSolid(tiles[standing * width + col])) throw new Error(`Level ${id} casts ${type} inside a wall at column ${col}, row ${standing}`);
-    markers.push({ type: kind, [kind]: type, col, row: standing });
+    if (text !== undefined && !SCENERY[type]?.lettered) throw new Error(`Level ${id} gives ${type} at column ${col} a text it has no room for`);
+    markers.push(text === undefined ? { type: kind, [kind]: type, col, row: standing } : { type: kind, [kind]: type, col, row: standing, text });
   }
 }
 

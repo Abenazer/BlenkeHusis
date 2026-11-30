@@ -236,6 +236,7 @@ export const gamlastan = {
     { type: 'tourist', col: 150, row: 12 },
     { type: 'tourist', col: 160, row: 12 },
     { type: 'streetLamp', col: 203, row: 12 },
+    { type: 'neonSign', col: 277, row: 14, text: 'JAZZ' },
     { type: 'swan', col: 12, row: 16 },
     { type: 'streetLamp', col: 33, row: 16 },
     { type: 'tourist', col: 96, row: 16 },

@@ -206,9 +206,13 @@ export const tunnelbanan = {
     'GAMLA STAN. GATUMUSIK KRÄVER TILLSTÅND. URINPROV OCKSÅ.',
   ],
   cast: [
+    { type: 'metroSign', col: 7, row: 9 },
     { type: 'streetLamp', col: 154, row: 12 },
+    { type: 'metroSign', col: 158, row: 12 },
+    { type: 'graffitiTags', col: 164, row: 12 },
     { type: 'busker', col: 210, row: 12 },
     { type: 'busker', col: 216, row: 12 },
+    { type: 'metroSign', col: 228, row: 12 },
     { type: 'streetLamp', col: 230, row: 12 },
     { type: 'busker', col: 48, row: 16 },
     { type: 'busker', col: 54, row: 16 },

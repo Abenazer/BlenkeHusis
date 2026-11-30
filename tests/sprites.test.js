@@ -3,13 +3,12 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { BACKGROUND_LAYERS, DRAWN_LAYERS, HORIZON } from '../src/art/backgrounds.js';
-import { stationSign } from '../src/art/board.js';
-import { MATERIAL_ART } from '../src/art/materials.js';
-import { DRAWN_CITIZENS, DRAWN_ENEMIES, DRAWN_PROJECTILES, DRAWN_SCENERY } from '../src/art/drawn.js';
+import { BACKGROUND_LAYERS, HORIZON } from '../src/art/backgrounds.js';
+import { NEON_FIELD, neonSign, stationSign } from '../src/art/board.js';
 import { glowFrames } from '../src/art/glow.js';
 import { HOUSE_SIZE } from '../src/art/station.js';
 import { PLAYER, TILE, VIEW_WIDTH } from '../src/config.js';
+import { RAIL_HEIGHT, STEP_PITCH } from '../src/escalators.js';
 import { ENEMIES } from '../src/enemies.js';
 import { HAZARD_BOXES, LEAK_WIDTH } from '../src/hazards.js';
 import { GOAL_SIZE } from '../src/landmarks.js';
@@ -39,6 +38,7 @@ import {
   ENEMY_EXTRA_SPRITES,
   ENEMY_SPRITES,
   enemyLook,
+  ESCALATOR_SPRITES,
   GOAL_SPRITE,
   goalLook,
   HORIZON_SPRITE,
@@ -46,8 +46,11 @@ import {
   ITEM_HUD_LOOKS,
   ITEM_SPRITES,
   LEAK_SPRITE,
+  LOGO_SPRITE,
   leakLook,
   MANIFEST,
+  NEON_SIGN_SPRITE,
+  NIGHT_TILE_SPRITES,
   PLATFORM_SPRITE,
   PLAYER_SPRITE,
   PROJECTILE_SPRITES,
@@ -108,12 +111,12 @@ test('every delivered file is in the manifest, with its checksum', () => {
 
 test('the game knows what every delivered sprite replaces', () => {
   for (const { sprite } of sheets) {
-    const known = [PLAYER_SPRITE, CHECKPOINT_SPRITE, HORIZON_SPRITE, GOAL_SPRITE, SIGN_SPRITE, STATION_SIGN_SPRITE, PLATFORM_SPRITE, LEAK_SPRITE].includes(sprite) || CITIZEN_SPRITES[sprite] || STATION_SPRITES[sprite] || EFFECT_SPRITES[sprite] || PROP_SPRITES[sprite] || TILE_SPRITES[sprite] || SCENERY_SPRITES[sprite]
+    const known = [PLAYER_SPRITE, CHECKPOINT_SPRITE, HORIZON_SPRITE, GOAL_SPRITE, SIGN_SPRITE, STATION_SIGN_SPRITE, NEON_SIGN_SPRITE, PLATFORM_SPRITE, LEAK_SPRITE, LOGO_SPRITE].includes(sprite) || CITIZEN_SPRITES[sprite] || NIGHT_TILE_SPRITES[sprite] || ESCALATOR_SPRITES[sprite] || STATION_SPRITES[sprite] || EFFECT_SPRITES[sprite] || PROP_SPRITES[sprite] || TILE_SPRITES[sprite] || SCENERY_SPRITES[sprite]
       || ENEMY_SPRITES[sprite] || ENEMY_EXTRA_SPRITES[sprite] || PROJECTILE_SPRITES[sprite]
       || BACKGROUND_SPRITES.includes(sprite) || ITEM_SPRITES[sprite] || HUD_SPRITES[sprite];
     assert.ok(known, `unknown sprite ${sprite}`);
   }
-  for (const char of Object.values(TILE_SPRITES)) assert.ok(TILE_TYPES[char], `no tile ${char}`);
+  for (const char of [...Object.values(TILE_SPRITES), ...Object.values(NIGHT_TILE_SPRITES)]) assert.ok(TILE_TYPES[char], `no tile ${char}`);
   const layers = BACKGROUND_LAYERS.map((layer) => layer.name);
   for (const name of BACKGROUND_SPRITES) assert.ok(layers.includes(name), `no backdrop layer ${name}`);
 });
@@ -123,37 +126,26 @@ test('the game knows what every delivered sprite replaces', () => {
 test('everything the game draws is delivered', () => {
   const missing = (sprites) => sprites.filter((sprite) => !loaded[sprite]);
   const spritesOf = (map, types) => types.map((type) => Object.keys(map).find((sprite) => map[sprite] === type) ?? `(no sprite for ${type})`);
-  assert.deepEqual(missing([PLAYER_SPRITE, CHECKPOINT_SPRITE, GOAL_SPRITE, SIGN_SPRITE, STATION_SIGN_SPRITE, PLATFORM_SPRITE, LEAK_SPRITE, HORIZON_SPRITE]), []);
+  assert.deepEqual(missing([PLAYER_SPRITE, CHECKPOINT_SPRITE, GOAL_SPRITE, SIGN_SPRITE, STATION_SIGN_SPRITE, NEON_SIGN_SPRITE, PLATFORM_SPRITE, LEAK_SPRITE, HORIZON_SPRITE, ...Object.keys(ESCALATOR_SPRITES)]), []);
   // Secret tiles look like the tile they hide in; a dark passage has no picture.
-  // World 2's materials are drawn in code until batch 24 delivers them;
-  // once delivered, their code goes.
-  const tiles = Object.keys(TILE_TYPES).filter((char) => !isSecret(char) && !TILE_TYPES[char].invisible && !MATERIAL_ART[char]);
+  const tiles = Object.keys(TILE_TYPES).filter((char) => !isSecret(char) && !TILE_TYPES[char].invisible);
   assert.deepEqual(missing(spritesOf(TILE_SPRITES, tiles)), [], 'tiles');
-  assert.deepEqual(Object.values(TILE_SPRITES).filter((char) => MATERIAL_ART[char]), [], 'materials delivered but still drawn in code');
+  assert.deepEqual(missing(Object.keys(NIGHT_TILE_SPRITES)), [], 'night tiles');
   const enemies = Object.entries(ENEMIES).flatMap(([type, enemy]) => Array.from({ length: enemy.variants ?? 1 }, (_, variant) => `${type} ${variant}`));
   const enemySprites = enemies.map((key) => Object.keys(ENEMY_SPRITES).find((sprite) => `${ENEMY_SPRITES[sprite].type} ${ENEMY_SPRITES[sprite].variant}` === key) ?? `(no sprite for ${key})`);
-  // Characters and what they throw are drawn in code until delivered
-  // (art/drawn.js); once delivered, their code goes.
-  const drawnEnemy = (key) => DRAWN_ENEMIES[key.split(' ')[0]]?.[Number(key.split(' ')[1])];
-  assert.deepEqual(missing(enemySprites.filter((sprite, i) => !drawnEnemy(enemies[i]))), [], 'enemies');
-  assert.deepEqual(Object.values(ENEMY_SPRITES).filter(({ type, variant }) => DRAWN_ENEMIES[type]?.[variant]), [], 'enemies delivered but still drawn in code');
+  assert.deepEqual(missing(enemySprites), [], 'enemies');
   assert.deepEqual(missing(spritesOf(ENEMY_EXTRA_SPRITES, ['musicNote', 'skateboard'])), [], "the subcultures' extras");
-  assert.deepEqual(missing(spritesOf(PROJECTILE_SPRITES, Object.keys(PROJECTILES).filter((type) => !DRAWN_PROJECTILES[type]))), [], 'projectiles');
-  assert.deepEqual(Object.values(PROJECTILE_SPRITES).filter((type) => DRAWN_PROJECTILES[type]), [], 'projectiles delivered but still drawn in code');
+  assert.deepEqual(missing(spritesOf(PROJECTILE_SPRITES, Object.keys(PROJECTILES))), [], 'projectiles');
   assert.deepEqual(missing(spritesOf(ITEM_SPRITES, Object.keys(ITEMS).filter((type) => !ITEM_HUD_LOOKS[type]))), [], 'items, but those drawn as a HUD icon');
   assert.deepEqual(missing(spritesOf(PROP_SPRITES, Object.keys(PROPS))), [], 'props');
-  assert.deepEqual(missing(spritesOf(CITIZEN_SPRITES, Object.keys(CITIZENS).filter((type) => !DRAWN_CITIZENS[type]))), [], 'citizens');
-  assert.deepEqual(Object.values(CITIZEN_SPRITES).filter((type) => DRAWN_CITIZENS[type]), [], 'citizens delivered but still drawn in code');
+  assert.deepEqual(missing(spritesOf(CITIZEN_SPRITES, Object.keys(CITIZENS))), [], 'citizens');
   assert.deepEqual(missing([...Object.keys(EFFECT_SPRITES), ...Object.keys(STATION_SPRITES), ...Object.keys(HUD_SPRITES)]), [], 'effects, the station and the HUD');
-  const pieces = Object.keys(SCENERY).filter((type) => !SCENERY[type].named && !DRAWN_SCENERY[type]);
+  const pieces = Object.keys(SCENERY).filter((type) => !SCENERY[type].named && !SCENERY[type].lettered);
   const sceneryDrawn = sheets.flatMap(({ sprite }) => sceneryPieces(sprite));
   assert.deepEqual(pieces.filter((type) => !sceneryDrawn.includes(type)), [], 'scenery');
-  assert.deepEqual(Object.keys(DRAWN_SCENERY).filter((type) => sceneryDrawn.includes(type)), [], 'scenery delivered but still drawn in code');
   assert.equal(new Set(sceneryDrawn).size, sceneryDrawn.length, 'a piece drawn by two sheets');
-  // The city's layers are drawn in code until batch 23 delivers them;
-  // once delivered, their code goes.
-  assert.deepEqual(BACKGROUND_LAYERS.filter((layer) => !loaded[layer.name] && !DRAWN_LAYERS[layer.name]).map((layer) => layer.name), [], 'backdrop layers');
-  assert.deepEqual(Object.keys(DRAWN_LAYERS).filter((name) => loaded[name]), [], 'layers delivered but still drawn in code');
+  assert.deepEqual(BACKGROUND_LAYERS.filter((layer) => !loaded[layer.name]).map((layer) => layer.name), [], 'backdrop layers');
+  assert.deepEqual(missing([LOGO_SPRITE]), [], 'the logo');
 });
 
 test('every sheet is in the master palette, 15 colours at most, its frames on the sheet', () => {
@@ -190,23 +182,26 @@ test("Blenke's sheet: his size, a pivot at his feet, every animation the game pl
   }
 });
 
-test('each enemy sprite draws one known type and colour variant, and every one has its own (or is drawn in code)', () => {
+test('each enemy sprite draws one known type and colour variant, and every one has its own', () => {
   const drawn = Object.values(ENEMY_SPRITES).map(({ type, variant }) => `${type} ${variant}`);
   assert.equal(new Set(drawn).size, drawn.length, 'two sprites draw the same enemy');
-  const inCode = Object.entries(DRAWN_ENEMIES).flatMap(([type, variants]) => variants.map((_, variant) => `${type} ${variant}`));
   const enemies = Object.entries(ENEMIES).flatMap(([type, enemy]) => Array.from({ length: enemy.variants ?? 1 }, (_, variant) => `${type} ${variant}`));
-  assert.deepEqual([...drawn, ...inCode].sort(), [...enemies].sort());
+  assert.deepEqual([...drawn].sort(), [...enemies].sort());
 });
 
 // How tall an enemy stands (the author, 2026-11-08: as tall as the ones
 // first drawn in code), give or take a pixel for a hand held up: the
 // bosses taller, the raggare's car lower and the progg activist under her
 // banner.
-const STANDING_HEIGHT = { raggare: 18, proggActivist: 36 };
+// World 2's bosses stand 30 px, as the game drew them in code first.
+const CITY_BOSSES = ['inspectorChief', 'socialCommissioner', 'clubKing', 'raveChief', 'customsChief', 'licensingInspector', 'guardChief', 'policeDoctor'];
+const STANDING_HEIGHT = { raggare: 18, proggActivist: 36, bouncer: 29, ...Object.fromEntries(CITY_BOSSES.map((type) => [type, 30])) };
 const standingHeight = (type) => STANDING_HEIGHT[type] ?? (ENEMIES[type].boss ? 32 : 24);
 // Those with a pose of their own besides moving: throwing or shouting,
-// the hippie playing, the headbanger diving and the breakdancer's freeze.
-const actsBesidesThrowing = ['hippie', 'headbanger', 'breakdancer'];
+// the hippie playing, the headbanger diving and the breakdancer's freeze,
+// the ticket inspector's card held out and the bouncer's arm barring the
+// way.
+const actsBesidesThrowing = ['hippie', 'headbanger', 'breakdancer', 'ticketInspector', 'bouncer'];
 
 test('enemy sheets: their height, placed by their feet, a pose where they act, flattened when defeated', () => {
   const height = (image) => rowsUsed(image).bottom - rowsUsed(image).top + 1;
@@ -231,8 +226,9 @@ test('enemy sheets: their height, placed by their feet, a pose where they act, f
     // The first frame stands up; the others may bob or bang a head.
     const [standing] = move;
     assert.ok(Math.abs(height(images[standing]) - standingHeight(type)) <= 1, `${sprite} ${standing} is ${height(images[standing])} px tall, not ${standingHeight(type)}`);
+    // Defeated, flattened; the bouncer can't be, so he stands.
     const top = (name) => rowsUsed(images[name]).top;
-    assert.ok(top(defeated) > top(move[0]) + enemy.height / 3, `${sprite} isn't flattened`);
+    if (!enemy.unbeatable) assert.ok(top(defeated) > top(move[0]) + enemy.height / 3, `${sprite} isn't flattened`);
   }
 });
 
@@ -244,8 +240,8 @@ test('an enemy sheet without a move and a defeated animation is refused', () => 
   assert.throws(() => enemyLook({ animations: { defeated: ['d'] }, meta }), /a move and a defeated/);
 });
 
-test('every projectile type has a sprite (or is drawn in code), and every projectile sprite a type', () => {
-  assert.deepEqual([...Object.values(PROJECTILE_SPRITES), ...Object.keys(DRAWN_PROJECTILES)].sort(), Object.keys(PROJECTILES).sort());
+test('every projectile type has a sprite, and every projectile sprite a type', () => {
+  assert.deepEqual(Object.values(PROJECTILE_SPRITES).sort(), Object.keys(PROJECTILES).sort());
 });
 
 test('projectile sheets: about the size of what is thrown, every frame centred on its origin', () => {
@@ -297,7 +293,8 @@ test('scenery sheets: the looks of known pieces, standing on their bottom row, p
       for (const name of look.frames) {
         const frame = frames[name];
         assert.equal(frame.originY, frame.h, `${sprite} ${name} is not placed by its foot`);
-        assert.equal(rowsUsed(images[name]).bottom, frame.h - 1, `${sprite} ${name} floats`);
+        // Graffiti is laid on a wall, so it may stop short of its foot.
+        if (!SCENERY[type].onWall) assert.equal(rowsUsed(images[name]).bottom, frame.h - 1, `${sprite} ${name} floats`);
         // Nothing left of the origin; a piece may leave its first columns
         // empty, as the slide drawn in code does. Except the police car (a
         // Saab drawn to its own size), each is the size SCENERY gives it.
@@ -487,14 +484,16 @@ test('a leak sheet without a run animation and its playback is refused', () => {
 
 // The frames the citizens were ordered in: the pensioner's, 20×25, and the
 // larping warrior's bigger one for his sword.
-const CITIZEN_FRAMES = { larpWarrior: { w: 32, h: 32 } };
-
 test('citizen sheets: the frame ordered, standing and waving, every frame placed under the figure on its bottom row', () => {
   for (const [sprite, type] of Object.entries(CITIZEN_SPRITES)) {
     assert.ok(CITIZENS[type], `no citizen ${type}`);
     const { description, frames, images } = loaded[sprite];
     const { stand, wave } = citizenLook(description);
-    const size = CITIZEN_FRAMES[type] ?? { w: 20, h: 25 };
+    // One frame for every look, at least the pensioner's 20×25 (larger
+    // for the larp warrior's sword, or by a clear edge round an animal).
+    const first = frames[stand.frames[0]];
+    const size = { w: first.w, h: first.h };
+    assert.ok(size.w >= 20 && size.h >= 25, `${sprite} is framed ${size.w}×${size.h}`);
     // The game hangs a citizen by its frame's origin, which the factory
     // puts under its feet: [8, 25] for most, further right for one with
     // a staff or a bow held out behind (the wizard, the elf).
@@ -508,10 +507,12 @@ test('citizen sheets: the frame ordered, standing and waving, every frame placed
       assert.ok(frame.originX >= feet[0] && frame.originX <= feet.at(-1), `${sprite} ${name} is placed beside its feet`);
     }
     // A citizen's body is as tall as the figure standing over its feet (a
-    // sword held over the shoulder aside), so the points it gives pop up
-    // over its head.
+    // sword held over the shoulder aside; an animal's head reaches out
+    // beyond its feet, so all of it), so the points it gives pop up over
+    // its head.
     const frame = frames[stand.frames[0]];
-    const over = [frame.originX - 1, frame.originX, frame.originX + 1].flatMap((x) => {
+    const columns = CITIZENS[type].animal ? Array.from({ length: frame.w }, (_, x) => x) : [frame.originX - 1, frame.originX, frame.originX + 1];
+    const over = columns.flatMap((x) => {
       const y = Array.from({ length: frame.h }, (_, row) => row).find((row) => getPixel(images[stand.frames[0]], x, row) !== null);
       return y === undefined ? [] : [y];
     });
@@ -660,4 +661,49 @@ test('a backdrop sheet without a frame named after it is refused', () => {
 
 test('a sprite delivered without its picture or description is refused', () => {
   assert.throws(() => deliveredSheets({ files: [{ sprite: 'x', path: 'tiles/x.png' }] }), /without its picture or description/);
+});
+
+test('a night level uses only tiles with a night sheet, each with its day tile\'s frames', () => {
+  const nightChars = new Set(Object.values(NIGHT_TILE_SPRITES));
+  const shown = (char) => (char === ':' ? 'B' : char === '[' ? 'A' : char);
+  for (const definition of [...LEVELS, ...TRY_LEVELS].filter((level) => level.night)) {
+    const used = new Set(definition.rows.join('').split('').map(shown).filter((char) => TILE_TYPES[char] && !TILE_TYPES[char].invisible));
+    assert.deepEqual([...used].filter((char) => !nightChars.has(char)), [], `${definition.id} uses tiles with no night sheet`);
+  }
+  for (const [night, char] of Object.entries(NIGHT_TILE_SPRITES)) {
+    const day = Object.keys(TILE_SPRITES).find((sprite) => TILE_SPRITES[sprite] === char);
+    assert.deepEqual(Object.keys(loaded[night].frames).sort(), Object.keys(loaded[day].frames).sort(), night);
+  }
+});
+
+test("the escalator's step is as wide as the steps are apart and reaches below the next; its side spans a tile under its handrail", () => {
+  const step = Object.values(loaded.escalator_step.frames)[0];
+  assert.deepEqual([step.w, step.h, step.originX, step.originY], [STEP_PITCH, 2 * STEP_PITCH, 0, 0]);
+  const side = Object.values(loaded.escalator_side.frames)[0];
+  assert.equal(side.w, TILE);
+  assert.ok(side.h > RAIL_HEIGHT + TILE);
+  // Rising to the right, the handrail is higher at the right of the piece.
+  const image = Object.values(loaded.escalator_side.images)[0];
+  const railAt = (x) => rowsUsed({ ...image, pixels: image.pixels.map((value, index) => (index % image.width === x ? value : null)) }).top;
+  assert.ok(railAt(TILE - 1) < railAt(0));
+});
+
+test("the neon sign's field is blank for the club's name, and a name is lit inside it", () => {
+  const blank = loaded[NEON_SIGN_SPRITE].images.neon_sign;
+  const field = new Set();
+  for (let y = NEON_FIELD.y; y < NEON_FIELD.y + NEON_FIELD.height; y++) {
+    for (let x = NEON_FIELD.x; x < NEON_FIELD.x + NEON_FIELD.width; x++) field.add(getPixel(blank, x, y));
+  }
+  assert.equal(field.size, 1);
+  const lit = neonSign('KLUBB', blank);
+  let changed = 0;
+  for (let y = 0; y < blank.height; y++) {
+    for (let x = 0; x < blank.width; x++) {
+      if (getPixel(lit, x, y) === getPixel(blank, x, y)) continue;
+      changed++;
+      assert.ok(x >= NEON_FIELD.x && x < NEON_FIELD.x + NEON_FIELD.width && y >= NEON_FIELD.y && y < NEON_FIELD.y + NEON_FIELD.height, `lit outside the field at ${x},${y}`);
+    }
+  }
+  assert.ok(changed > 0);
+  assert.throws(() => neonSign('STURECOMPAGNIET', blank), /doesn't fit/);
 });

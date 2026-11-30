@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LINE_HEIGHT, textWidth } from '../src/art/font.js';
-import { GAME_OVER_HEADING, LOGO, TAG_LETTER_ART } from '../src/art/logo.js';
+import { GAME_OVER_HEADING, TAG_LETTER_ART } from '../src/art/logo.js';
 import { SPEAKER_OFF, VOLUME_BARS } from '../src/art/sound.js';
 import { VIEW_HEIGHT, VIEW_WIDTH } from '../src/config.js';
 import { createGame, GAME_OVER_LOCK, pauseGame, REPORT_LOCK, shownScores, stepGame } from '../src/game.js';
 import { beginStep, createInput, queueKey, queueText } from '../src/input.js';
 import { createMenu } from '../src/menu.js';
 import { fakeStorage } from './helpers.js';
-import { BLINK_PERIOD, caseFileRows, CONTROL_ROWS, DOUBLED_LABEL, menuElements, screenLayout, tagImageName, TURN_HEIGHT, TURN_WIDTH, turnLayout } from '../src/screens.js';
+import { BLINK_PERIOD, caseFileRows, LOGO_SIZE, CONTROL_ROWS, DOUBLED_LABEL, menuElements, screenLayout, tagImageName, TURN_HEIGHT, TURN_WIDTH, turnLayout } from '../src/screens.js';
 import { TURN_ART } from '../src/art/touch.js';
 import { COMPLETE_TIME, GAME_OVER_TIME } from '../src/world.js';
 
@@ -16,7 +16,7 @@ const level = { id: 'screen', name: 'Skärm', rows: ['......', '.@....', '######
 
 function sizeOf(element) {
   if (element.kind === 'image') {
-    const images = { logo: LOGO, gameOver: GAME_OVER_HEADING, speakerOff: SPEAKER_OFF, turn: TURN_ART };
+    const images = { logo: LOGO_SIZE, gameOver: GAME_OVER_HEADING, speakerOff: SPEAKER_OFF, turn: TURN_ART };
     VOLUME_BARS.forEach((bar, level) => { images[`volume${level}`] = bar; });
     for (const [look, letters] of Object.entries(TAG_LETTER_ART)) {
       for (const [letter, image] of Object.entries(letters)) images[tagImageName(look, letter)] = image;

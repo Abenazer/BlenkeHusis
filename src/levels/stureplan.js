@@ -182,6 +182,7 @@ export const stureplan = {
     'BIRGER JARLSGATAN. TAXIKÖN ÄR LÄNGRE ÄN KLUBBKÖN.',
   ],
   cast: [
+    { type: 'neonSign', col: 118, row: 12, text: 'KLUBB' },
     { type: 'streetLamp', col: 12, row: 16 },
     { type: 'poodle', col: 24, row: 16 },
     { type: 'kiosk', col: 33, row: 16 },
@@ -196,6 +197,7 @@ export const stureplan = {
     { type: 'streetLamp', col: 198, row: 16 },
     { type: 'streetLamp', col: 223, row: 16 },
     { type: 'streetLamp', col: 234, row: 16 },
+    { type: 'taxi', col: 243, row: 16 },
     { type: 'busStop', col: 252, row: 16 },
     { type: 'clubKing', col: 286, row: 16 },
     { type: 'velvetRope', col: 294, row: 16 },

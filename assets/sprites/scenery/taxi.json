@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "taxi": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 58,
+        "h": 25
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 58,
+        "h": 25
+      },
+      "sourceSize": {
+        "w": 58,
+        "h": 25
+      },
+      "pivot": {
+        "x": 0.017241379310344827,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 25
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "taxi.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 60,
+      "h": 27
+    },
+    "scale": "1",
+    "sprite": "taxi",
+    "category": "scenery",
+    "playback": {}
+  }
+}

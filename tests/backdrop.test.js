@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BACKGROUND_LAYERS, DRAWN_LAYERS, HORIZON } from '../src/art/backgrounds.js';
+import { BACKGROUND_LAYERS, HORIZON } from '../src/art/backgrounds.js';
 import { isPaletteColour } from '../src/palette.js';
 import { BACKDROPS, backdropBands, DEFAULT_BACKDROP } from '../src/backdrop.js';
 import { TILE, VIEW_HEIGHT } from '../src/config.js';
@@ -9,10 +9,9 @@ import { LEVELS, TRY_LEVELS } from '../src/levels/index.js';
 import { rgba } from './helpers.js';
 import { loadDelivered } from './png.js';
 
-// Each layer's picture: the asset factory's sheet, or the one drawn in
-// code while it is not yet delivered.
+// Each layer's picture: the asset factory's sheet.
 const delivered = loadDelivered();
-const imageOfLayer = (layer) => delivered[layer.name]?.images[layer.name] ?? DRAWN_LAYERS[layer.name];
+const imageOfLayer = (layer) => delivered[layer.name].images[layer.name];
 
 // Draws the bands back into a pixel image, as the page draws them: a fill
 // across the row, or the rows copied column by column, skipping empty ones.

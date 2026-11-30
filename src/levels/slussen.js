@@ -212,6 +212,7 @@ export const slussen = {
     { type: 'streetLamp', col: 44, row: 16 },
     { type: 'nightWalker', col: 90, row: 16 },
     { type: 'bench', col: 160, row: 16 },
+    { type: 'metroSign', col: 176, row: 16 },
     { type: 'stationSign', col: 180, row: 16 },
     { type: 'nightWalker', col: 198, row: 16 },
     { type: 'streetLamp', col: 266, row: 16 },

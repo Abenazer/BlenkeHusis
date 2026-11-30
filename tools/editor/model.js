@@ -38,8 +38,11 @@ const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
 // type has one of its own from Unicode's private use area, so drawing,
 // filling, copying, moving and putting columns in treat a cast member as
 // anything else written in the rows; written out, or kept between visits,
-// it is a cast member again, so the characters are never stored.
-const CAST_CHAR = Object.fromEntries([...Object.keys(SCENERY), ...Object.keys(CITIZENS), ...Object.keys(ENEMIES)]
+// it is a cast member again, so the characters are never stored. A
+// lettered piece (a club's neon sign) carries its own text, written in
+// its level's file by hand: the editor keeps it as it is, in the cast.
+const LETTERED = (type) => SCENERY[type]?.lettered;
+const CAST_CHAR = Object.fromEntries([...Object.keys(SCENERY), ...Object.keys(CITIZENS), ...Object.keys(ENEMIES)].filter((type) => !LETTERED(type))
   .map((type, index) => [type, String.fromCharCode(0xe000 + index)]));
 const CAST_TYPE = Object.fromEntries(Object.entries(CAST_CHAR).map(([type, char]) => [char, type]));
 
@@ -54,7 +57,7 @@ export function isCastChar(char) {
 // The cast the palette offers: the scenery, the citizens and the bosses
 // (enemies with a character of their own are written in the rows).
 const PALETTE_CAST = [
-  ...Object.keys(SCENERY),
+  ...Object.keys(SCENERY).filter((type) => !LETTERED(type)),
   ...Object.keys(CITIZENS),
   ...Object.keys(ENEMIES).filter((type) => ENEMIES[type].char === null),
 ];
@@ -199,6 +202,13 @@ const CAST_LABELS = {
   fornborgSign: 'Fornborgs skylt',
   velvetRope: 'Sammetsrep',
   policeVan: 'Piketbuss',
+  hotdogStand: 'Korvkiosk',
+  taxi: 'Taxi',
+  nightBus: 'Nattbuss',
+  metroSign: 'Tunnelbaneskylt',
+  graffitiTags: 'Graffiti: taggar',
+  graffitiThrowup: 'Graffiti: throwup',
+  graffitiPiece: 'Graffiti: målning',
   pensioner: 'Pensionär',
   junior: 'TIF-junior',
   jordbroChild: 'Jordbrobarn',
@@ -296,7 +306,8 @@ export const GROUPS = [
     name: 'Folk och saker',
     chars: castChars('pensioner', 'junior', 'jordbroChild', 'bremerPupil', 'skogasYouth', 'ribbyPupil', 'witness', 'mulleChild', 'pausCustomer', 'mormonElder', 'mormonSister', 'singerNavy', 'singerRed', 'singerTurquoise', 'chessPlayer', 'nightWalker', 'clubber', 'dancer', 'tourist', 'nightBusRider', 'busker', 'detainee') + 'v{}]>',
   },
-  { name: 'Kulisser', chars: castChars('busStop', 'policeCar', 'swings', 'slide', 'bench', 'streetLamp', 'binShed', 'parkingSign', 'stationSign', 'runestone', 'velvetRope', 'policeVan') },
+  { name: 'Kulisser', chars: castChars('busStop', 'policeCar', 'swings', 'slide', 'bench', 'streetLamp', 'binShed', 'parkingSign', 'stationSign', 'runestone') },
+  { name: 'Staden om natten', chars: castChars('velvetRope', 'policeVan', 'hotdogStand', 'taxi', 'nightBus', 'metroSign', 'graffitiTags', 'graffitiThrowup', 'graffitiPiece') },
   {
     name: 'Kulisser från förr',
     chars: castChars('kiosk', 'carpetRack', 'mailbox', 'bikeRack', 'moped', 'volvo', 'electionHut', 'referendumHut', 'milkStand', 'flagpole', 'trolley', 'fornborgSign'),
@@ -810,7 +821,7 @@ export function levelSource(draft) {
   }
   if (definition.cast) {
     lines.push('  cast: [');
-    for (const { type, col, row } of definition.cast) lines.push(`    { type: ${quote(type)}, col: ${col}${row === undefined ? '' : `, row: ${row}`} },`);
+    for (const { type, col, row, text } of definition.cast) lines.push(`    { type: ${quote(type)}, col: ${col}${row === undefined ? '' : `, row: ${row}`}${text === undefined ? '' : `, text: ${quote(text)}`} },`);
     lines.push('  ],');
   }
   lines.push('};', '');

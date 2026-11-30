@@ -2,15 +2,8 @@
 // horizon's landmark stands. Each layer repeats sideways and moves by a
 // share of the camera's movement (factor), so nearer layers pass faster:
 // parallax. Every picture is the factory's sheet (BACKGROUND_SPRITES and
-// HORIZON_SPRITE in src/sprites.js), but those drawn in code until the
-// factory delivers them (DRAWN_LAYERS): the city's (art/city.js, batch 23)
-// and the small town's low houses (art/lowrise.js). Pure: no DOM.
+// HORIZON_SPRITE in src/sprites.js). Pure: no DOM.
 import { colour } from '../palette.js';
-import { CITY_ART } from './city.js';
-import { LOWRISE_ART } from './lowrise.js';
-
-// The layers drawn in code, by name.
-export const DRAWN_LAYERS = { ...CITY_ART, ...LOWRISE_ART };
 
 // Far off on the horizon, between the clouds and the flats: a landmark from
 // the asset factory's sheet (HORIZON_SPRITE; nothing stands in for it in

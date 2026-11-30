@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "escalator_side": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 16,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 52
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 52
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "origin": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "escalator_side.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 18,
+      "h": 54
+    },
+    "scale": "1",
+    "sprite": "escalator_side",
+    "category": "pieces",
+    "playback": {}
+  }
+}

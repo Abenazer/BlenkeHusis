@@ -1,0 +1,102 @@
+{
+  "frames": {
+    "tags_1": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 50,
+        "h": 25
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 50,
+        "h": 25
+      },
+      "sourceSize": {
+        "w": 50,
+        "h": 25
+      },
+      "pivot": {
+        "x": 0.02,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 25
+      }
+    },
+    "tags_2": {
+      "frame": {
+        "x": 53,
+        "y": 1,
+        "w": 50,
+        "h": 25
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 50,
+        "h": 25
+      },
+      "sourceSize": {
+        "w": 50,
+        "h": 25
+      },
+      "pivot": {
+        "x": 0.02,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 25
+      }
+    },
+    "piece": {
+      "frame": {
+        "x": 1,
+        "y": 28,
+        "w": 50,
+        "h": 25
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 50,
+        "h": 25
+      },
+      "sourceSize": {
+        "w": 50,
+        "h": 25
+      },
+      "pivot": {
+        "x": 0.02,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 25
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "graffiti.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 104,
+      "h": 54
+    },
+    "scale": "1",
+    "sprite": "graffiti",
+    "category": "scenery",
+    "playback": {}
+  }
+}

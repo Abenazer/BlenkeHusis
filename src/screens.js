@@ -5,7 +5,7 @@
 // screen that waits for Enter takes a tap anywhere. Played by touch, the
 // screens say so instead of naming keys. Pure: no DOM; render.js draws
 // what this returns, main.js asks tapAt what a tap hit.
-import { GAME_OVER_HEADING, LOGO, TAG_LETTER_ART, worldHeading } from './art/logo.js';
+import { GAME_OVER_HEADING, TAG_LETTER_ART, worldHeading } from './art/logo.js';
 import { SPEAKER_OFF, VOLUME_BARS, VOLUME_STEP_INSET, VOLUME_STEP_PITCH } from './art/sound.js';
 import { TURN_ART } from './art/touch.js';
 import { LINE_HEIGHT, textWidth } from './art/font.js';
@@ -19,6 +19,9 @@ import { bonusLeft, formatGrams, formatKronor } from './report.js';
 import { currentRank } from './score.js';
 
 const LOGO_Y = 26;
+// The logo's sheet (LOGO_SPRITE in sprites.js): the title is laid out
+// round it, and a test holds the delivered sheet to it.
+export const LOGO_SIZE = { width: 272, height: 67 };
 const TAGLINE = 'EN POLIS. ETT UPPDRAG. TUSEN URINPROV.';
 // The title's menu stands on the dark lawn below the backdrop's houses,
 // its rows closer than other menus' so all four fit there.
@@ -99,8 +102,8 @@ export function menuElements(menu, y, row = MENU_ROW) {
 
 function titleElements(game) {
   const elements = [
-    { kind: 'image', image: 'logo', x: Math.floor((VIEW_WIDTH - LOGO.width) / 2), y: LOGO_Y },
-    line(TAGLINE, LOGO_Y + LOGO.height + 8, 'white'),
+    { kind: 'image', image: 'logo', x: Math.floor((VIEW_WIDTH - LOGO_SIZE.width) / 2), y: LOGO_Y },
+    line(TAGLINE, LOGO_Y + LOGO_SIZE.height + 8, 'white'),
   ];
   return [...elements, ...menuElements(game.titleMenu, TITLE_MENU_Y, TITLE_MENU_ROW)];
 }

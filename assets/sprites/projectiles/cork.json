@@ -1,0 +1,84 @@
+{
+  "frames": {
+    "fly_1": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "sourceSize": {
+        "w": 4,
+        "h": 4
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "origin": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    "fly_2": {
+      "frame": {
+        "x": 7,
+        "y": 1,
+        "w": 4,
+        "h": 4
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "sourceSize": {
+        "w": 4,
+        "h": 4
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "origin": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  },
+  "animations": {
+    "fly": [
+      "fly_1",
+      "fly_2"
+    ]
+  },
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "cork.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 12,
+      "h": 6
+    },
+    "scale": "1",
+    "sprite": "cork",
+    "category": "projectiles",
+    "playback": {
+      "fly": {
+        "fps": 12,
+        "loop": true
+      }
+    }
+  }
+}

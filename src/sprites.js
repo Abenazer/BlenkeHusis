@@ -44,11 +44,26 @@ export const TILE_SPRITES = {
   plaster: 'ö',
   sheet_metal: 'å',
   glass: 'g',
+  plattan: '*',
+  cobbles: '+',
+  metro_tiles: 'J',
 };
+// Delivered night tiles, by the level character each one draws in a
+// night level (`night: true`); each is its day tile's sheet by night.
+// A night level uses only tiles that have one (a test holds it so).
+export const NIGHT_TILE_SPRITES = Object.fromEntries([
+  'ground_grass', 'brick', 'concrete', 'asphalt', 'plaster', 'sheet_metal', 'wood', 'glass', 'balcony',
+  'plank', 'water', 'puddle', 'crate', 'crate_open', 'gate', 'room', 'plattan', 'cobbles', 'metro_tiles',
+  'syringes', 'blue_wood', 'pipe',
+].map((sprite) => [`night_${sprite}`, TILE_SPRITES[sprite]]));
 // Delivered pieces laid side by side or stacked: a moving platform's
 // tile-wide piece and a leaking pipe's tile-high stream.
 export const PLATFORM_SPRITE = 'platform';
 export const LEAK_SPRITE = 'leak';
+// The escalator's pieces, by the part each one draws, rising to the right
+// (the game mirrors them): a step moving along the slope, and each tile's
+// handrail and side panel.
+export const ESCALATOR_SPRITES = { escalator_step: 'step', escalator_side: 'side' };
 // Delivered enemies, by the type (ENEMIES in src/enemies.js) and colour
 // variant each one draws: the party people's three are a sheet each.
 export const ENEMY_SPRITES = {
@@ -79,6 +94,18 @@ export const ENEMY_SPRITES = {
   raggare: { type: 'raggare', variant: 0 },
   progg_activist: { type: 'proggActivist', variant: 0 },
   skater: { type: 'skater', variant: 0 },
+  ticket_inspector: { type: 'ticketInspector', variant: 0 },
+  tagger: { type: 'tagger', variant: 0 },
+  brat: { type: 'brat', variant: 0 },
+  bouncer: { type: 'bouncer', variant: 0 },
+  inspector_chief: { type: 'inspectorChief', variant: 0 },
+  social_commissioner: { type: 'socialCommissioner', variant: 0 },
+  club_king: { type: 'clubKing', variant: 0 },
+  rave_chief: { type: 'raveChief', variant: 0 },
+  customs_chief: { type: 'customsChief', variant: 0 },
+  licensing_inspector: { type: 'licensingInspector', variant: 0 },
+  guard_chief: { type: 'guardChief', variant: 0 },
+  police_doctor: { type: 'policeDoctor', variant: 0 },
 };
 // What two subcultures have about them besides themselves, by the picture
 // each draws: the notes rising from the hippie's guitar, placed by their
@@ -86,7 +113,7 @@ export const ENEMY_SPRITES = {
 export const ENEMY_EXTRA_SPRITES = { music_note: 'musicNote', skateboard: 'skateboard' };
 // Delivered projectiles, by the type each one draws (PROJECTILES in
 // src/projectiles.js).
-export const PROJECTILE_SPRITES = { paper: 'paper', tube: 'tube', binder: 'binder', brief: 'brief', shout: 'shout', wave: 'wave', glow_stick: 'glowStick' };
+export const PROJECTILE_SPRITES = { paper: 'paper', tube: 'tube', binder: 'binder', brief: 'brief', shout: 'shout', wave: 'wave', glow_stick: 'glowStick', paint: 'paint', cork: 'cork' };
 // Delivered collectibles and power-ups, by the item each one draws (ITEMS
 // in src/items.js); the HUD's icons for samples, possession and the
 // power-up at work are the same pictures.
@@ -156,6 +183,35 @@ export const CITIZEN_SPRITES = {
   paus_customer: 'pausCustomer',
   mormon_elder: 'mormonElder',
   mormon_sister: 'mormonSister',
+  night_walker: 'nightWalker',
+  chess_player: 'chessPlayer',
+  clubber: 'clubber',
+  dancer: 'dancer',
+  tourist: 'tourist',
+  night_bus_rider: 'nightBusRider',
+  busker: 'busker',
+  detainee: 'detainee',
+  singer_navy: 'singerNavy',
+  singer_red: 'singerRed',
+  singer_turquoise: 'singerTurquoise',
+  // The animals to test, one in each level.
+  hedgehog: 'hedgehog',
+  hen: 'hen',
+  hare: 'hare',
+  dog: 'dog',
+  duck: 'duck',
+  fox: 'fox',
+  squirrel: 'squirrel',
+  cat: 'cat',
+  gull: 'gull',
+  pigeon: 'pigeon',
+  poodle: 'poodle',
+  heron: 'heron',
+  sniffer: 'sniffer',
+  mouse: 'mouse',
+  crow: 'crow',
+  swan: 'swan',
+  rat: 'rat',
 };
 // The police station past the goal: its house and the filling pump, by
 // the part each one draws; the game draws the gauge's needle and the hose
@@ -187,10 +243,19 @@ export const SCENERY_SPRITES = {
   football_goal: 'footballGoal',
   club_banner: 'clubBanner',
   fornborg_sign: 'fornborgSign',
+  velvet_rope: 'velvetRope',
+  police_van: 'policeVan',
+  hotdog_stand: 'hotdogStand',
+  taxi: 'taxi',
+  night_bus: 'nightBus',
+  metro_sign: 'metroSign',
+  graffiti: { tags_1: 'graffitiTags', tags_2: 'graffitiThrowup', piece: 'graffitiPiece' },
 };
 // A railway station's name board, blank: the game writes each level's
 // station name on it (stationSign in src/art/board.js).
 export const STATION_SIGN_SPRITE = 'station_sign';
+// A club's neon sign, blank: the game writes the club's name on it.
+export const NEON_SIGN_SPRITE = 'neon_sign';
 
 // The pieces a scenery sheet draws.
 export function sceneryPieces(sprite) {
@@ -203,7 +268,10 @@ export function sceneryPieces(sprite) {
 export const HORIZON_SPRITE = 'horizon';
 // Delivered backdrop layers, each named after the layer it draws
 // (BACKGROUND_LAYERS in src/art/backgrounds.js).
-export const BACKGROUND_SPRITES = ['sky', 'clouds', 'hanveden', 'flats', 'fields', 'gardens'];
+export const BACKGROUND_SPRITES = ['sky', 'clouds', 'hanveden', 'flats', 'fields', 'gardens', 'night_sky', 'dawn_sky', 'skyline', 'city_blocks', 'street', 'low_flats'];
+// The title screen's logo, placed by its top left (LOGO_SIZE in
+// src/screens.js).
+export const LOGO_SPRITE = 'logo';
 
 // The sheets a manifest lists, one per sprite, each with its picture and
 // its description: [{ sprite, category, image, description }], paths

@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "night_bus": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 98,
+        "h": 41
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 98,
+        "h": 41
+      },
+      "sourceSize": {
+        "w": 98,
+        "h": 41
+      },
+      "pivot": {
+        "x": 0.01020408163265306,
+        "y": 1.0
+      },
+      "origin": {
+        "x": 1,
+        "y": 41
+      }
+    }
+  },
+  "animations": {},
+  "meta": {
+    "app": "GameAssetFactory",
+    "image": "night_bus.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 100,
+      "h": 43
+    },
+    "scale": "1",
+    "sprite": "night_bus",
+    "category": "scenery",
+    "playback": {}
+  }
+}

@@ -304,6 +304,13 @@ test('a station\'s name board shows the level\'s station name, and fails without
   assert.throws(() => parseLevel({ id: 'x', rows: ['@.', '##'], cast }), /no stationName/);
 });
 
+test('a neon sign shows the text its cast entry gives it, and fails without one; nothing else takes a text', () => {
+  const level = parseLevel({ id: 'x', rows: ['@.', '##'], cast: [{ type: 'neonSign', col: 1, text: 'JAZZ' }] });
+  assert.equal(level.markers.find((marker) => marker.type === 'scenery').text, 'JAZZ');
+  assert.throws(() => parseLevel({ id: 'x', rows: ['@.', '##'], cast: [{ type: 'neonSign', col: 1 }] }), /without its text/);
+  assert.throws(() => parseLevel({ id: 'x', rows: ['@.', '##'], cast: [{ type: 'bench', col: 1, text: 'BÄNK' }] }), /no room for/);
+});
+
 test('a level is numbered by its place in its world\'s playing order, not by its own file', () => {
   for (const world of WORLDS) {
     world.levels.forEach((level, index) => {

@@ -13,6 +13,9 @@ export const ESCALATOR_CHARS = { '/': 'up', z: 'down' };
 export const ESCALATOR_SPEED = 30;
 // The drawn steps' width and rise: two to a tile.
 export const STEP_PITCH = 8;
+// How far above the slope the handrail runs: a tile's side panel and
+// handrail (the factory's escalator_side) hangs this far above its tile.
+export const RAIL_HEIGHT = 20;
 
 // The slope's height at x: { x, w } is its extent, yLeft its height at
 // x, and slope -1 when it rises to the right, 1 when to the left.

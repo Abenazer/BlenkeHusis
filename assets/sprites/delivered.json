@@ -1,7 +1,17 @@
 {
-  "factory_commit": "8cc05b4359d8fa3b651ae4c4d2eebb19b38ddbc6",
+  "factory_commit": "e130c43109374f6fb0453e799516ab8952ecb1bd",
   "game": "Blenke Husis & Urinjakten",
   "files": [
+    {
+      "sprite": "city_blocks",
+      "path": "backgrounds/city_blocks.json",
+      "sha256": "94d3646b77ce342cc658f72547c080ab0b0e9314e9dfe8d87c0f091acd1a3824"
+    },
+    {
+      "sprite": "city_blocks",
+      "path": "backgrounds/city_blocks.png",
+      "sha256": "d55eb86a679b7e40178b74a0c0974d8047ccd34d0a26a068694a6c8da9109565"
+    },
     {
       "sprite": "clouds",
       "path": "backgrounds/clouds.json",
@@ -11,6 +21,16 @@
       "sprite": "clouds",
       "path": "backgrounds/clouds.png",
       "sha256": "c62ec193a0a9aec0cdde46f2f8f2d6d9147e0d6cf8e517524e02007758463c0b"
+    },
+    {
+      "sprite": "dawn_sky",
+      "path": "backgrounds/dawn_sky.json",
+      "sha256": "4972d343e9aa5f04d00779edeeef5322a0e6c2462c5b7b11d8268d92beb1b632"
+    },
+    {
+      "sprite": "dawn_sky",
+      "path": "backgrounds/dawn_sky.png",
+      "sha256": "2d095a64c4f4c3e62c6931144d89a38ca064be7a0a8b296bc6ccf1266579bef5"
     },
     {
       "sprite": "fields",
@@ -63,6 +83,26 @@
       "sha256": "779e8d18757f081a93bade810956803a3759f1d805348318d8a7b7c9214b6494"
     },
     {
+      "sprite": "low_flats",
+      "path": "backgrounds/low_flats.json",
+      "sha256": "7873bec33d479f0588572ac700f9f3a159037bdcc208105cd0cca63785213cb2"
+    },
+    {
+      "sprite": "low_flats",
+      "path": "backgrounds/low_flats.png",
+      "sha256": "5130deec13b5b22743d24e8e361e1b9450d665edfd29ddc6e91abc3918b05566"
+    },
+    {
+      "sprite": "night_sky",
+      "path": "backgrounds/night_sky.json",
+      "sha256": "677b0e5f04204c472823345f82f479a0d47663fea58b1d1434c6f32e1f8593e7"
+    },
+    {
+      "sprite": "night_sky",
+      "path": "backgrounds/night_sky.png",
+      "sha256": "531e79ef3110501825dbe59f8ce804fd459ec7f9af14f34c17c6362e7677c97f"
+    },
+    {
       "sprite": "sky",
       "path": "backgrounds/sky.json",
       "sha256": "cb7e3d9f13102a3e5aaa0a4c2808a9e9314dba5acf26e8743b5d28545a2211af"
@@ -71,6 +111,46 @@
       "sprite": "sky",
       "path": "backgrounds/sky.png",
       "sha256": "c7cc476ddddde1c33ff3aca0f42f2235fcee766357d235d89f5c40e213d8b157"
+    },
+    {
+      "sprite": "skyline",
+      "path": "backgrounds/skyline.json",
+      "sha256": "46058b1721d9da0f3636427f0bead983d7fb591cffe76cc60718d22e5990e531"
+    },
+    {
+      "sprite": "skyline",
+      "path": "backgrounds/skyline.png",
+      "sha256": "0630a7bb15b0c472099b65c838c540843c2039d774a22f012916bb36e4cd9408"
+    },
+    {
+      "sprite": "street",
+      "path": "backgrounds/street.json",
+      "sha256": "6fabb6ce77332cd52f642f69d15801b17f346166366242d9d953889fc1ab5f7f"
+    },
+    {
+      "sprite": "street",
+      "path": "backgrounds/street.png",
+      "sha256": "8e337ac1b4ba014fed99684af662b1ea91916b10f524afd10c4910988b285fa6"
+    },
+    {
+      "sprite": "bouncer",
+      "path": "characters/bouncer.json",
+      "sha256": "d2f180cdd04de23f79ed9c12fe33ed031b4dc47afa8a2714b598822442af40d5"
+    },
+    {
+      "sprite": "bouncer",
+      "path": "characters/bouncer.png",
+      "sha256": "08588cadc89c50f9767b90e35f5c856dfe8f740d5b4bba393a06e53a21ebd56e"
+    },
+    {
+      "sprite": "brat",
+      "path": "characters/brat.json",
+      "sha256": "aba9caf54c895607872fffe251dae93e2fd2cb7e54713a9eca07dfdd7c9ccdab"
+    },
+    {
+      "sprite": "brat",
+      "path": "characters/brat.png",
+      "sha256": "fb2a7a06fdee5e93530c71f9cbf5e2e0142d527564b6d9c1066f5c7c4ffa1d6a"
     },
     {
       "sprite": "breakdancer",
@@ -103,6 +183,56 @@
       "sha256": "37a69408035c5f7189d1fc6f82510b9d196ad3968b06d0bb469b157ef1bfe1a2"
     },
     {
+      "sprite": "busker",
+      "path": "characters/busker.json",
+      "sha256": "7351ccb199a743500111710e28bd1b42585f94bff314e44f439d2422457ac714"
+    },
+    {
+      "sprite": "busker",
+      "path": "characters/busker.png",
+      "sha256": "264eac4e67ea0c09da529f7c6f1716e11ce863a89a9249b19405ac9b5621d090"
+    },
+    {
+      "sprite": "cat",
+      "path": "characters/cat.json",
+      "sha256": "4ccb48685b358170e7ed39141a21f9ba757457a5e4f74441273931c00fecb723"
+    },
+    {
+      "sprite": "cat",
+      "path": "characters/cat.png",
+      "sha256": "dba0ed4b6c9c5d5c7024cd566495549960e4737feb321165e6175eb0c7a65d27"
+    },
+    {
+      "sprite": "chess_player",
+      "path": "characters/chess_player.json",
+      "sha256": "ed84c8ddee160debe90fbecb1b7b76067e34558afa204fcef33711340f464865"
+    },
+    {
+      "sprite": "chess_player",
+      "path": "characters/chess_player.png",
+      "sha256": "dd1d48d99ede9230b8421b406d60b40ecd83931a8e8392185167035c6d0532b7"
+    },
+    {
+      "sprite": "club_king",
+      "path": "characters/club_king.json",
+      "sha256": "71d69eb37cfcd405eeac0e8b015b653d69bc2b92d6383ced4ef3e100e99dea90"
+    },
+    {
+      "sprite": "club_king",
+      "path": "characters/club_king.png",
+      "sha256": "dc5f69da02ae8cc52da0a0bfdcc35a2f40463d8adf903cfc9beae7c27072061e"
+    },
+    {
+      "sprite": "clubber",
+      "path": "characters/clubber.json",
+      "sha256": "254c372268c3ed8e78c450a67d5d8cd8c6e2e68ab739d54de32123539c3ece7a"
+    },
+    {
+      "sprite": "clubber",
+      "path": "characters/clubber.png",
+      "sha256": "8d0afa893209643a4670527152cdcf9aebbbd1f39252975afbf8297d48ce9d38"
+    },
+    {
       "sprite": "councillor",
       "path": "characters/councillor.json",
       "sha256": "47593f8bbb5a65fd2a6091186c5519f0954e73f8a410df9e679766eadaea17a7"
@@ -111,6 +241,36 @@
       "sprite": "councillor",
       "path": "characters/councillor.png",
       "sha256": "48e0f2ba2e52f564e86dcdcf5de332c2b13f7c86e8294950f7dfefb7d5db0ee9"
+    },
+    {
+      "sprite": "crow",
+      "path": "characters/crow.json",
+      "sha256": "3efe872afa2b0d9fa7cf4713ad9c59830c4e077684eb2f4071f1334ac3906987"
+    },
+    {
+      "sprite": "crow",
+      "path": "characters/crow.png",
+      "sha256": "cfaa83cf875f750c196754ad5a8dd5b9f0ac6720126b5f8a1f32abe8330bca58"
+    },
+    {
+      "sprite": "customs_chief",
+      "path": "characters/customs_chief.json",
+      "sha256": "e72ca8722aa8d05feb8e9bfc33fc4404d92f705435a4b65c50319be71212a6a9"
+    },
+    {
+      "sprite": "customs_chief",
+      "path": "characters/customs_chief.png",
+      "sha256": "09bd1d618dbee2222130270b187ff4e585a4a67108ad87cddd3fef2c7f6bfa7b"
+    },
+    {
+      "sprite": "dancer",
+      "path": "characters/dancer.json",
+      "sha256": "01928e8be0b77a3ff6ba5672f7353071470c05589ad09209a58d208ccc674693"
+    },
+    {
+      "sprite": "dancer",
+      "path": "characters/dancer.png",
+      "sha256": "a9064714605090cbdb8eb9a695244f67317cd3f8afcc9eacb760056468d4a40c"
     },
     {
       "sprite": "dealer",
@@ -123,6 +283,26 @@
       "sha256": "e2f82d0b1ef9d492281e0a44c2e4c34642aea9a26e5d9a3737d7fd7fd4a5f7d3"
     },
     {
+      "sprite": "detainee",
+      "path": "characters/detainee.json",
+      "sha256": "cbb48417d53eb42013dc20018f8c842f3d1aa2d0b4c1c878648a23097742198d"
+    },
+    {
+      "sprite": "detainee",
+      "path": "characters/detainee.png",
+      "sha256": "59aa8c6ffc6fa834475e5413c66fd893ed1e82021d03c10a523aa7904f58343a"
+    },
+    {
+      "sprite": "dog",
+      "path": "characters/dog.json",
+      "sha256": "969fbf55506a432792adea22916925a0dde4ec71d2b303d1632acfa78e1e3822"
+    },
+    {
+      "sprite": "dog",
+      "path": "characters/dog.png",
+      "sha256": "d256c40076fe010ba768cd985e71cb9dc18c301a3e044fff35e9ea37e1502aeb"
+    },
+    {
       "sprite": "drug_war_general",
       "path": "characters/drug_war_general.json",
       "sha256": "278befff435030e81473ed97c7eb302db9b65d970c86c7c0c1b84d3e258c2322"
@@ -131,6 +311,26 @@
       "sprite": "drug_war_general",
       "path": "characters/drug_war_general.png",
       "sha256": "2c7f8f2c1903450528bd3e01be11a3ecbe920abf34b164f195630c55891ae6b5"
+    },
+    {
+      "sprite": "duck",
+      "path": "characters/duck.json",
+      "sha256": "d448fc32aecfd5dba1f8cb092220656a7ff7e043c7a6cc6971396edab3fcf12b"
+    },
+    {
+      "sprite": "duck",
+      "path": "characters/duck.png",
+      "sha256": "1d14b5dec40f0b1fc4469ba0b939f027fa6c9f4156e659fa97a11ef6081e1ae9"
+    },
+    {
+      "sprite": "fox",
+      "path": "characters/fox.json",
+      "sha256": "558a0dffa9894426d0ab3f39f549a782d07af86e345d54fb56d609e5112917cd"
+    },
+    {
+      "sprite": "fox",
+      "path": "characters/fox.png",
+      "sha256": "e522020422d7deec7ac88b3a968763b8c5bf535b685f0a63263fc3c16cff0b39"
     },
     {
       "sprite": "goth",
@@ -143,6 +343,36 @@
       "sha256": "478ced876dad8b9201781373535f19dd8c9d9b84776414eee41fc2273b5ca467"
     },
     {
+      "sprite": "guard_chief",
+      "path": "characters/guard_chief.json",
+      "sha256": "03a4570cb097f5e2a64206aab3514742e1f0ab4b584af030170f56124556b10a"
+    },
+    {
+      "sprite": "guard_chief",
+      "path": "characters/guard_chief.png",
+      "sha256": "a7bab9e4339de3b540d4fb4229a2701d8103d11d105c36bf03b8c0a171cb1f5a"
+    },
+    {
+      "sprite": "gull",
+      "path": "characters/gull.json",
+      "sha256": "290de263f2864a0f7b8c2072903bb7771b778e094adca1a6e0a04c7df7c4e56a"
+    },
+    {
+      "sprite": "gull",
+      "path": "characters/gull.png",
+      "sha256": "257361b6e4831b0c5765bb5788a9fbcfbaf3d52fe300c0cdc7e0365b0774269d"
+    },
+    {
+      "sprite": "hare",
+      "path": "characters/hare.json",
+      "sha256": "f1f490fa797d7e5bf1f7e429592ab507a098c2ac1c484e1ca09433ff33591765"
+    },
+    {
+      "sprite": "hare",
+      "path": "characters/hare.png",
+      "sha256": "f18a28a58a84c9307625f66cf71b4f433633cb243f9d6834589e858816032b1e"
+    },
+    {
       "sprite": "headbanger",
       "path": "characters/headbanger.json",
       "sha256": "10d8861643d4bbaa4eb9f8caea0220566c970ddecbde7a96de0dfbbc4e10a800"
@@ -151,6 +381,36 @@
       "sprite": "headbanger",
       "path": "characters/headbanger.png",
       "sha256": "d51a9f70971b61207dc59697cef05411314a31748d0f5a285626477b5c182610"
+    },
+    {
+      "sprite": "hedgehog",
+      "path": "characters/hedgehog.json",
+      "sha256": "7c01c3e64a794527dce162a43221db6bb8128a347163b732586a42ddda3b2c2e"
+    },
+    {
+      "sprite": "hedgehog",
+      "path": "characters/hedgehog.png",
+      "sha256": "baa0c59d92241329ec62ddcdc413e7f54cd475090d2b7972941143f9ee41b388"
+    },
+    {
+      "sprite": "hen",
+      "path": "characters/hen.json",
+      "sha256": "d8cbd090b7a36a5345d006023f562fa9ce91e9fb1873fc26fa48ef0a1a93a195"
+    },
+    {
+      "sprite": "hen",
+      "path": "characters/hen.png",
+      "sha256": "485b669fe2f4e378fdff94135c660355a2f973a30e041fbb9d360141ceb76af2"
+    },
+    {
+      "sprite": "heron",
+      "path": "characters/heron.json",
+      "sha256": "b7ba9ce0163c0f0d30c070d9111382ccbed434e9648d385ffd4814ee08b743e6"
+    },
+    {
+      "sprite": "heron",
+      "path": "characters/heron.png",
+      "sha256": "988f202ffafac56c936ede648a39b5b3fc4180ca14a57286c9325a8ed5baa367"
     },
     {
       "sprite": "hippie",
@@ -171,6 +431,16 @@
       "sprite": "ideologue",
       "path": "characters/ideologue.png",
       "sha256": "4e16ca22a93e60afb1d5d8c2cd7e28ba4d935ddbf5f0d2a387e9f818c0a53af0"
+    },
+    {
+      "sprite": "inspector_chief",
+      "path": "characters/inspector_chief.json",
+      "sha256": "7dd3beacc1a942039076f325ae9c8d840ff156ee08bc9553ccf6eab3555487a3"
+    },
+    {
+      "sprite": "inspector_chief",
+      "path": "characters/inspector_chief.png",
+      "sha256": "2879ca830e405234a3839ec989fde9ed9ae3b35aeec4efeed4c67345a6ee5f58"
     },
     {
       "sprite": "jordbro_child",
@@ -253,6 +523,16 @@
       "sha256": "d753cd3c9d733f39e937ebaf66e8a00c971cfbe0e249fca73667791c0b79227d"
     },
     {
+      "sprite": "licensing_inspector",
+      "path": "characters/licensing_inspector.json",
+      "sha256": "67ab62ebb2b69ae6521e88e122d5236d02ac6a43b375824d57ad1725e8acc715"
+    },
+    {
+      "sprite": "licensing_inspector",
+      "path": "characters/licensing_inspector.png",
+      "sha256": "e28e51e2847e0ad760f2ffebf008114123d7d1ef3908b3d486c679185b4182c4"
+    },
+    {
       "sprite": "minister",
       "path": "characters/minister.json",
       "sha256": "9209fa4d0f20cb1c51e1a7eb06304bb51169f759aedd6d523d744bb9f7eefb7b"
@@ -283,6 +563,16 @@
       "sha256": "82ce12407e7b9a51352b14b5b3466d129a3e616b8ac9abaf58c05fdf3d28ef3a"
     },
     {
+      "sprite": "mouse",
+      "path": "characters/mouse.json",
+      "sha256": "c6e8815d96fe2f15f87ecf939e607856b4f58b87b39fb10ff167f2302c83d635"
+    },
+    {
+      "sprite": "mouse",
+      "path": "characters/mouse.png",
+      "sha256": "f5b05f9e5aa6270b99f0ce1df420a037e1da21d5146626eaf689221f1e93ae3e"
+    },
+    {
       "sprite": "mulle_child",
       "path": "characters/mulle_child.json",
       "sha256": "dc219141529fa78a90479e32bd82c28198b525f3e3f4a0dea6853e350071c200"
@@ -291,6 +581,26 @@
       "sprite": "mulle_child",
       "path": "characters/mulle_child.png",
       "sha256": "b092961c15fe4e29b2384bdec7a5668a53b72961b15281c9cc9b0b56faaa0a61"
+    },
+    {
+      "sprite": "night_bus_rider",
+      "path": "characters/night_bus_rider.json",
+      "sha256": "a63029fa3f2884c9ae1b05832b2138f88581b5d9a26fa1f73348295e0537607f"
+    },
+    {
+      "sprite": "night_bus_rider",
+      "path": "characters/night_bus_rider.png",
+      "sha256": "d98e5e60308293fac2701c3b5cd475d4071deaf31b2dc9b78216cfef48b0d6e2"
+    },
+    {
+      "sprite": "night_walker",
+      "path": "characters/night_walker.json",
+      "sha256": "799e71fc8f1f4ce4928339035a37e92d3e0140fa8727e15cd07c44c0aaa99ce6"
+    },
+    {
+      "sprite": "night_walker",
+      "path": "characters/night_walker.png",
+      "sha256": "9a0cc05ab833ffd98f2294086291fc8ff535408c257ce779864fae22659cd759"
     },
     {
       "sprite": "party_person_1",
@@ -343,6 +653,16 @@
       "sha256": "3e0dd5f07311d32db839696d9bda79e29bcf531223300d0a766212f38874690e"
     },
     {
+      "sprite": "pigeon",
+      "path": "characters/pigeon.json",
+      "sha256": "221dcb96be4b39222a34460f6174ecf9b698ba7ed3d40fb0b4a3c2cec57d1fc0"
+    },
+    {
+      "sprite": "pigeon",
+      "path": "characters/pigeon.png",
+      "sha256": "2d663c7a4d05e0e3664780b754beb59050b611d5debdd5a80bf43617b5eca205"
+    },
+    {
       "sprite": "player",
       "path": "characters/player.json",
       "sha256": "d05ab4522d58892f31dcfaa83db7f875ebd48f1ef4896e96f947fcee19de5244"
@@ -351,6 +671,26 @@
       "sprite": "player",
       "path": "characters/player.png",
       "sha256": "3bd2cbbbc7404f92e333f589c6376ee9fba6d00044f310144d9d733f936eb9e2"
+    },
+    {
+      "sprite": "police_doctor",
+      "path": "characters/police_doctor.json",
+      "sha256": "0bdf1770bd314f4132a687531c76481d14d47141297913824b166cf41b6d481f"
+    },
+    {
+      "sprite": "police_doctor",
+      "path": "characters/police_doctor.png",
+      "sha256": "0cf570012a940461b2453eb1fa3d44af69af4f7dfd7ab1625481e3173c1d257e"
+    },
+    {
+      "sprite": "poodle",
+      "path": "characters/poodle.json",
+      "sha256": "a82504bdfaa172fc573871732b0f95f2943fff08be4abf5186bcae17470df2ec"
+    },
+    {
+      "sprite": "poodle",
+      "path": "characters/poodle.png",
+      "sha256": "b6e9e45e9bc3c34baf9288220bb75d3ba50ac59222c470d258cb3a3ee285b3fd"
     },
     {
       "sprite": "progg_activist",
@@ -403,6 +743,26 @@
       "sha256": "a7d18a2280dc1e097cc941c524f51541257d09c4c4589cc5fb84d7f388892756"
     },
     {
+      "sprite": "rat",
+      "path": "characters/rat.json",
+      "sha256": "c516e6b17ad4ac722f32f32d86b579318ee6b61b0070224904d3acb66237513c"
+    },
+    {
+      "sprite": "rat",
+      "path": "characters/rat.png",
+      "sha256": "b089e478170ddee7f471eb7bf3eefefa0de4ddcaac7b4295b7c6de6899213ce5"
+    },
+    {
+      "sprite": "rave_chief",
+      "path": "characters/rave_chief.json",
+      "sha256": "e11235b950ca9d55c913a96b9e66d15398db17a963d2c761ea9d340ccd22e1e7"
+    },
+    {
+      "sprite": "rave_chief",
+      "path": "characters/rave_chief.png",
+      "sha256": "e3cece03bfc02563ed1e6f43ef1629b387bbca9e0d674a42bb9232326444b596"
+    },
+    {
       "sprite": "raver",
       "path": "characters/raver.json",
       "sha256": "b7d8415bc556f0c6d826b559f004dcf6cf2057427332d81e532aa6b3d8944c7e"
@@ -421,6 +781,36 @@
       "sprite": "ribby_pupil",
       "path": "characters/ribby_pupil.png",
       "sha256": "9fb5e23b1498fa76a4d9d1af8cb698813144b5f8458dd93b59e60a7628b245c4"
+    },
+    {
+      "sprite": "singer_navy",
+      "path": "characters/singer_navy.json",
+      "sha256": "3a1c0ca4716e888d281f30697a2e07e6a6fe58aed174372d6b7c79d1cccd6eb3"
+    },
+    {
+      "sprite": "singer_navy",
+      "path": "characters/singer_navy.png",
+      "sha256": "fc27dacf68e73d01cecfe9001f31598c86fa2a9d367cae8c3b837f0a835a0206"
+    },
+    {
+      "sprite": "singer_red",
+      "path": "characters/singer_red.json",
+      "sha256": "f29232271d3e980ca613655337f7b3d85580bb9774a399dbaeee9bc9a53f8645"
+    },
+    {
+      "sprite": "singer_red",
+      "path": "characters/singer_red.png",
+      "sha256": "2a68be05aa64bae771d6a98c3f3aa9d269ac461a9fd381a9c0c3ed8ee0456ff4"
+    },
+    {
+      "sprite": "singer_turquoise",
+      "path": "characters/singer_turquoise.json",
+      "sha256": "cd2bd2e88a04646d2f575efeebe8276fe541274f2df1bcaba00a9aa54797537f"
+    },
+    {
+      "sprite": "singer_turquoise",
+      "path": "characters/singer_turquoise.png",
+      "sha256": "ccbffa43fe07ea58a791abae1e28ac7b1cf1d61ea23fdd85cd993ba18225580c"
     },
     {
       "sprite": "skater",
@@ -443,6 +833,26 @@
       "sha256": "3b0f0aa84f0bc1ec389c805507f8faaf419ff43b4b1cc5f81ccdbc1924d00308"
     },
     {
+      "sprite": "sniffer",
+      "path": "characters/sniffer.json",
+      "sha256": "c5632dd7e810db79a197da875dc1264811ba5d2cae4a43d4a4c009a34e8041e6"
+    },
+    {
+      "sprite": "sniffer",
+      "path": "characters/sniffer.png",
+      "sha256": "bb69d3bfed5975d065cb84f98175aa4bc8f8bbf4cfcbe9fe7e1ea8a9fc8f8baa"
+    },
+    {
+      "sprite": "social_commissioner",
+      "path": "characters/social_commissioner.json",
+      "sha256": "150852a82a8a869d350d28c3a2d76fb028efdc01dd9d8cc34add740ef17e3f2f"
+    },
+    {
+      "sprite": "social_commissioner",
+      "path": "characters/social_commissioner.png",
+      "sha256": "abeadba8ffe41ad2b74fab8d0afbf2436c62ad983c29c41f9b5e9c63fc6bb79f"
+    },
+    {
       "sprite": "social_secretary",
       "path": "characters/social_secretary.json",
       "sha256": "15780594bce4abd2896351957fdf9b0c510473af7928bb81c4108496879feade"
@@ -451,6 +861,16 @@
       "sprite": "social_secretary",
       "path": "characters/social_secretary.png",
       "sha256": "efd3ef14600ab9f9a146c71baf755733a406c2b3cc22b2ade9e10b3fca3a8ed0"
+    },
+    {
+      "sprite": "squirrel",
+      "path": "characters/squirrel.json",
+      "sha256": "db5468fa862742e0f58fdf13827708ad761e2601ecb6be5bc975d78d08284a1f"
+    },
+    {
+      "sprite": "squirrel",
+      "path": "characters/squirrel.png",
+      "sha256": "a58e8137ccb7aaec938ec4bc51daa77270f80680fb61fcc84a6fb1868a1aae10"
     },
     {
       "sprite": "stoner",
@@ -463,6 +883,16 @@
       "sha256": "bf2f516a4a3b6ee5336d9d32b6906f0407b63caad34b6b7824c56722e26d2c84"
     },
     {
+      "sprite": "swan",
+      "path": "characters/swan.json",
+      "sha256": "eba8a75701a7750dea2a13ac4c8f3c2fbb05e75fdba6cea792d08811d00ff6d9"
+    },
+    {
+      "sprite": "swan",
+      "path": "characters/swan.png",
+      "sha256": "3830e2f2450b829959fda0458ed08f029ed145a0244e31647eb2240055488406"
+    },
+    {
       "sprite": "synth",
       "path": "characters/synth.json",
       "sha256": "bf913c0250b3b07ca626cbc9479f94bf7721f8c854f2fc843811880c72cd15c8"
@@ -471,6 +901,16 @@
       "sprite": "synth",
       "path": "characters/synth.png",
       "sha256": "cbc0782fe0c3c835a674a78e4a96d243a85a25b955e2bf0bc207d475456cbe1b"
+    },
+    {
+      "sprite": "tagger",
+      "path": "characters/tagger.json",
+      "sha256": "8bd38f6a1a66900664eef0ac45abc6ec7adf4f801a96a062d28e17bd1c5ede86"
+    },
+    {
+      "sprite": "tagger",
+      "path": "characters/tagger.png",
+      "sha256": "bc2678c397443f6e3e0a3540f8101e396eb18c19d454fbdc137ac1fd5b9d5878"
     },
     {
       "sprite": "technician",
@@ -491,6 +931,26 @@
       "sprite": "teetotaller",
       "path": "characters/teetotaller.png",
       "sha256": "1c58ed29c55e8eba3a734c83955cbc4e9769b72f19e5dd2f568941da4651be2a"
+    },
+    {
+      "sprite": "ticket_inspector",
+      "path": "characters/ticket_inspector.json",
+      "sha256": "88255ac23adc0ba9e53dd23354dad352bd362c7098e1006a9dc897faba158e64"
+    },
+    {
+      "sprite": "ticket_inspector",
+      "path": "characters/ticket_inspector.png",
+      "sha256": "486b803716f9463b6b351b00b1416a8edaac6645fe511406e351965c32e41722"
+    },
+    {
+      "sprite": "tourist",
+      "path": "characters/tourist.json",
+      "sha256": "7cb0097198a1f33e31c66756576dbe9f4c79fed9abeee1bfbdfdf0cd9d0eb955"
+    },
+    {
+      "sprite": "tourist",
+      "path": "characters/tourist.png",
+      "sha256": "ef5656b8aa1c6a4e2ec03e04f1b5491294020a0c7bfc04106ba4ce891f0ebabc"
     },
     {
       "sprite": "warden",
@@ -611,6 +1071,16 @@
       "sprite": "lives",
       "path": "hud/lives.png",
       "sha256": "5b59f3ca6bbb7e6b2370c9c26c6dcd23ea9a4d833270d6597b208239f3a0cd3f"
+    },
+    {
+      "sprite": "logo",
+      "path": "hud/logo.json",
+      "sha256": "74247240b64517ca8d9272255f995582527aa8bdecd3ad7c262f52c67a522125"
+    },
+    {
+      "sprite": "logo",
+      "path": "hud/logo.png",
+      "sha256": "b1ef004f36bff38817580499ef618d91dab24b082bcc60f8ad1a7c07c0283f95"
     },
     {
       "sprite": "bag",
@@ -903,6 +1373,26 @@
       "sha256": "72c95e28fcc7e766f813a4b499da60509aed5407e623167aefe60e722f70efd0"
     },
     {
+      "sprite": "escalator_side",
+      "path": "pieces/escalator_side.json",
+      "sha256": "d56ed654e9dfbd763aa10a34885a86ed7d6fff2da07d1ff38273bf15e60e048f"
+    },
+    {
+      "sprite": "escalator_side",
+      "path": "pieces/escalator_side.png",
+      "sha256": "748300cb62cd087f5cf6c78e248889d4b7c9dc802d786bbcab2ddf7f21305b69"
+    },
+    {
+      "sprite": "escalator_step",
+      "path": "pieces/escalator_step.json",
+      "sha256": "5df0692377ffb0c3e0a107d40b542b5f85e9cbcd274cfb28bd96fd7df7d4473f"
+    },
+    {
+      "sprite": "escalator_step",
+      "path": "pieces/escalator_step.png",
+      "sha256": "80d63ac9d62b8ccfdaf63c01bb570d926a10e7c45ec4fa055976b64e4d36a293"
+    },
+    {
       "sprite": "leak",
       "path": "pieces/leak.json",
       "sha256": "fef9251536212d3fb7c6e8ffb7b183b31d2319cd6c3a1ed0aea06f3efb4d7d0d"
@@ -943,6 +1433,16 @@
       "sha256": "57f4b286359a60f23ea5281db13ff9345d8b652ee2d5e34553f06f7894f589bc"
     },
     {
+      "sprite": "cork",
+      "path": "projectiles/cork.json",
+      "sha256": "18439d5a9f0d124bb5ecb0c8a55273676326a7c9c91bd52172d3865c414f12b4"
+    },
+    {
+      "sprite": "cork",
+      "path": "projectiles/cork.png",
+      "sha256": "e55f18ca8857a59a76fb835bdeeb3c0d5cbaef43e9895565e93dcf8802252161"
+    },
+    {
       "sprite": "glow_stick",
       "path": "projectiles/glow_stick.json",
       "sha256": "c2846db4f0398d616ebd9b76842407f448f2800f51ac3fb733b6856a49d0e23a"
@@ -951,6 +1451,16 @@
       "sprite": "glow_stick",
       "path": "projectiles/glow_stick.png",
       "sha256": "85f473c79cb80f103c0ea0d9ead0ad69344748862c49199aa477aa9a7a97f776"
+    },
+    {
+      "sprite": "paint",
+      "path": "projectiles/paint.json",
+      "sha256": "3f1c49992a030146067ea4d840f71eeb22fdc4721e12286d6defa83ac583a0e2"
+    },
+    {
+      "sprite": "paint",
+      "path": "projectiles/paint.png",
+      "sha256": "be045a1bd5914f73400ee9261309248152191e181ccdab56fd2a1155b0027674"
     },
     {
       "sprite": "paper",
@@ -1153,6 +1663,26 @@
       "sha256": "c944bdb2bc4ed733304af179f24ceee5097ce777af90606a45fab7bdc83ec8ac"
     },
     {
+      "sprite": "graffiti",
+      "path": "scenery/graffiti.json",
+      "sha256": "6656ed7043542bea9facdbcc3503ab6b5d366f122284c5b3ad4f71007b2fbd7f"
+    },
+    {
+      "sprite": "graffiti",
+      "path": "scenery/graffiti.png",
+      "sha256": "6b32c6d3b17739885023d63a22e8c94df0795e69e8b651fb5744a507a4e910f8"
+    },
+    {
+      "sprite": "hotdog_stand",
+      "path": "scenery/hotdog_stand.json",
+      "sha256": "b1de47f33589588579f78dca68206c6e91d44fdd87ae74ce01ffda2fc5a909d0"
+    },
+    {
+      "sprite": "hotdog_stand",
+      "path": "scenery/hotdog_stand.png",
+      "sha256": "9f59daec21c5c66027f954ba40149f29efbf965c44eb141b25fd57565a4dd7cf"
+    },
+    {
       "sprite": "kiosk",
       "path": "scenery/kiosk.json",
       "sha256": "10c2e70d3f6201a21e33cbbb44a8a51d606043eecf703fd764e8815c8210d562"
@@ -1171,6 +1701,16 @@
       "sprite": "mailbox",
       "path": "scenery/mailbox.png",
       "sha256": "225f72bf073e3a0dbffbfee2934d6721e5bfbd95079f7b7bfdb5093406912b2d"
+    },
+    {
+      "sprite": "metro_sign",
+      "path": "scenery/metro_sign.json",
+      "sha256": "e1bc910bc96366f8d0c5a3fac914ca93136c9d2e6ea4cf685000470a047d4b21"
+    },
+    {
+      "sprite": "metro_sign",
+      "path": "scenery/metro_sign.png",
+      "sha256": "b21806957e4a35541416e7834331d6d344ff4090864bd941a76b326b0cb20ed5"
     },
     {
       "sprite": "milk_stand",
@@ -1193,6 +1733,26 @@
       "sha256": "e020b549ab7cfa23e88d77ae36db5d5f8c336583367ce14746dd41d618093596"
     },
     {
+      "sprite": "neon_sign",
+      "path": "scenery/neon_sign.json",
+      "sha256": "765ffae5e7c2d438072eaf04da96d31e83d56142ab67b86738d0e6077751b89d"
+    },
+    {
+      "sprite": "neon_sign",
+      "path": "scenery/neon_sign.png",
+      "sha256": "558c2f430fb6b4a877d72be47b822068d7d36620edede9399ae4fd704a10f1d8"
+    },
+    {
+      "sprite": "night_bus",
+      "path": "scenery/night_bus.json",
+      "sha256": "39b03a677166f13a4a561c7015572dbef863c51def2c558281a23175e101fadd"
+    },
+    {
+      "sprite": "night_bus",
+      "path": "scenery/night_bus.png",
+      "sha256": "d3b75042b8c23c0ef98f4af8cfef68ce985adca8a489caeaa5b85b291a2f8872"
+    },
+    {
       "sprite": "parking_sign",
       "path": "scenery/parking_sign.json",
       "sha256": "0bb8c15973156440fa94f4e578d337719de754bb82d4e81439390176ba699f1b"
@@ -1211,6 +1771,16 @@
       "sprite": "police_car",
       "path": "scenery/police_car.png",
       "sha256": "79e87a362984b635cb639bc0e76e164dac41dc15dd4e96c753217d9c4b40c30b"
+    },
+    {
+      "sprite": "police_van",
+      "path": "scenery/police_van.json",
+      "sha256": "eff5a15fb29f1b551fa69484a900fdaae68e8c65ed7ffc0465dd31bcdaf67ec0"
+    },
+    {
+      "sprite": "police_van",
+      "path": "scenery/police_van.png",
+      "sha256": "430c83c107b55781214f53c71c8278639f692d5e8db720378a45e5f01bb2991d"
     },
     {
       "sprite": "pump",
@@ -1283,6 +1853,16 @@
       "sha256": "c556048a6f0a2de3c5a719cbdc52ea1556339ddb165c1591a63c4ebd0264589d"
     },
     {
+      "sprite": "taxi",
+      "path": "scenery/taxi.json",
+      "sha256": "6b4515bdee8bd7fc0775929fd28b5c48d4c05c86c6ffcdfd8c7eb41b03517f27"
+    },
+    {
+      "sprite": "taxi",
+      "path": "scenery/taxi.png",
+      "sha256": "0509a8671950ed00acc5a787cdfb4cebd6151f88dd6a34d3df6ebe91b7ade267"
+    },
+    {
       "sprite": "trolley",
       "path": "scenery/trolley.json",
       "sha256": "857c3a19557d5ed1f1a371395e5a1abd47b6da392ca089ec913ce2841a2d0d0c"
@@ -1291,6 +1871,16 @@
       "sprite": "trolley",
       "path": "scenery/trolley.png",
       "sha256": "434c9f1b9e2b32bce10a912725eab2ce4187a076298a216391068d2cceec9b7d"
+    },
+    {
+      "sprite": "velvet_rope",
+      "path": "scenery/velvet_rope.json",
+      "sha256": "9136663c8b22da9872ba9100a00ff06064e30bf517b4bc9bd9c1d1e4c50d7c4d"
+    },
+    {
+      "sprite": "velvet_rope",
+      "path": "scenery/velvet_rope.png",
+      "sha256": "7451cd42d3aa7fad2aecbf7bac7f16d9116aefc6b851200233620f28d8a77cf9"
     },
     {
       "sprite": "volvo",
@@ -1351,6 +1941,16 @@
       "sprite": "brown_wood",
       "path": "tiles/brown_wood.png",
       "sha256": "89ecd64c94e15d3349f2960788000dac33be068cf21154afa66d1b0a670dbe11"
+    },
+    {
+      "sprite": "cobbles",
+      "path": "tiles/cobbles.json",
+      "sha256": "cb2efeed3dbe3b69fae910cd840c6d5f8ddbd04cb1e5e26bbaa45d1f77cb2d87"
+    },
+    {
+      "sprite": "cobbles",
+      "path": "tiles/cobbles.png",
+      "sha256": "8870249ae2aeb8451a00fc661bb256c471d90061ae6672a53bd5b13b6f2177a9"
     },
     {
       "sprite": "concrete",
@@ -1423,6 +2023,236 @@
       "sha256": "1ac34869e55f50e88d18d4da4a354789139746c5c094b7876bc0866139173fbb"
     },
     {
+      "sprite": "metro_tiles",
+      "path": "tiles/metro_tiles.json",
+      "sha256": "3ca84f744de3a6d5f252f71b89b6e4f8c0d38025fffa2340040401fc9559f33e"
+    },
+    {
+      "sprite": "metro_tiles",
+      "path": "tiles/metro_tiles.png",
+      "sha256": "fe90959f0ab78a3efc0ac5128690181bc21b32aaa08d9f4270e95104000ad2cf"
+    },
+    {
+      "sprite": "night_asphalt",
+      "path": "tiles/night_asphalt.json",
+      "sha256": "6aec5858674651de5967b4cb1e5e1128b3654a8073d5897f1bb1cbd9730bc7f2"
+    },
+    {
+      "sprite": "night_asphalt",
+      "path": "tiles/night_asphalt.png",
+      "sha256": "ad1519d9bc69de3c9e83f2007991646dc88bee0562daf6162f310d2f353f7982"
+    },
+    {
+      "sprite": "night_balcony",
+      "path": "tiles/night_balcony.json",
+      "sha256": "d6190b1dd03f48c8ef7c17ef9fe39a68bc86da2f75dbb696d0256d1874c1fb1d"
+    },
+    {
+      "sprite": "night_balcony",
+      "path": "tiles/night_balcony.png",
+      "sha256": "0ce74928287935db5d4dcace2908f42bdf0304867875a8de13ffa145eee97e06"
+    },
+    {
+      "sprite": "night_blue_wood",
+      "path": "tiles/night_blue_wood.json",
+      "sha256": "9bafac512e9c990f7cb00be6305a16f2ef8f8f0c4a350ebd1a8b31394c15c98c"
+    },
+    {
+      "sprite": "night_blue_wood",
+      "path": "tiles/night_blue_wood.png",
+      "sha256": "9dde0c4cef0a5da1fe31f39817be0e54f0ce6474686c1ac395ffb0bdef34b893"
+    },
+    {
+      "sprite": "night_brick",
+      "path": "tiles/night_brick.json",
+      "sha256": "ee326432d444d629db961e430b2db3f9f057cfea998c1308afbae2db930eef91"
+    },
+    {
+      "sprite": "night_brick",
+      "path": "tiles/night_brick.png",
+      "sha256": "8efb4a8f048ea7ece3d0d9e49ff41a3fe7b5899b34703e4e6b2ea49ace642e8c"
+    },
+    {
+      "sprite": "night_cobbles",
+      "path": "tiles/night_cobbles.json",
+      "sha256": "1d7c8d7986a26ef5e1e6250bf4a787dac96db662de4dc26bb5f2c17c34046083"
+    },
+    {
+      "sprite": "night_cobbles",
+      "path": "tiles/night_cobbles.png",
+      "sha256": "c1c810fd6627c70feb0470b1285e9954d66fe55294b23f745ee73221ca1407c7"
+    },
+    {
+      "sprite": "night_concrete",
+      "path": "tiles/night_concrete.json",
+      "sha256": "40b8727d4f6bd47e0cf776f3b8ae5ce5b2902a252b0b126c6075714effbc912f"
+    },
+    {
+      "sprite": "night_concrete",
+      "path": "tiles/night_concrete.png",
+      "sha256": "7e1753220bc42ea5bf785d84667bd6644182c9584d734fc1f36aca0e200e39b3"
+    },
+    {
+      "sprite": "night_crate",
+      "path": "tiles/night_crate.json",
+      "sha256": "3d668c47f7d67e01fec14713006200f45299d4b999f2cb4cf24383c48340bd37"
+    },
+    {
+      "sprite": "night_crate",
+      "path": "tiles/night_crate.png",
+      "sha256": "361990f1408b171f23b5c3fcbf261f3557827c34054bb1a2f56e31e05aef0554"
+    },
+    {
+      "sprite": "night_crate_open",
+      "path": "tiles/night_crate_open.json",
+      "sha256": "d7ec5b221f541d107246c886a90c3fbd0e829ee5ccd74d68738c4d8df71bae9e"
+    },
+    {
+      "sprite": "night_crate_open",
+      "path": "tiles/night_crate_open.png",
+      "sha256": "36f46f244538c6c94c7c99efc8a83cbb63870b5394845fe04347603f16fdd72d"
+    },
+    {
+      "sprite": "night_gate",
+      "path": "tiles/night_gate.json",
+      "sha256": "eb90ac190b1526df2732f375389eb8b7515f28393e3aae19a187dfcb5b04437e"
+    },
+    {
+      "sprite": "night_gate",
+      "path": "tiles/night_gate.png",
+      "sha256": "6b18de98263dae2d66d72c54a34e78bfe67742cfcc02e47d5d75f34fc811e440"
+    },
+    {
+      "sprite": "night_glass",
+      "path": "tiles/night_glass.json",
+      "sha256": "a8cc189cd741cb78bba957e73116fcfdf64ced91ea79ac899220f9aabd260bd8"
+    },
+    {
+      "sprite": "night_glass",
+      "path": "tiles/night_glass.png",
+      "sha256": "0b142d3ce2e698a34d492eeebd1ee7ec22d96882ffbf3417c41c88d3fb99d0bb"
+    },
+    {
+      "sprite": "night_ground_grass",
+      "path": "tiles/night_ground_grass.json",
+      "sha256": "0eb3041f248f6a9dea0d82c588da464a30deafac9eb26f80c492676b6e1965a1"
+    },
+    {
+      "sprite": "night_ground_grass",
+      "path": "tiles/night_ground_grass.png",
+      "sha256": "89383998fa09b3817e87352715d883ae0d9f228d7417fa95b77bb9c4f209c470"
+    },
+    {
+      "sprite": "night_metro_tiles",
+      "path": "tiles/night_metro_tiles.json",
+      "sha256": "2a5dd37b05709f33ab268ba4eb7304f4f6a89a3f002ddf51e022057ad890be76"
+    },
+    {
+      "sprite": "night_metro_tiles",
+      "path": "tiles/night_metro_tiles.png",
+      "sha256": "c76626155178ff0f6d117200c269a2c811b2ed80809224dfdec6c82cd1d85c4a"
+    },
+    {
+      "sprite": "night_pipe",
+      "path": "tiles/night_pipe.json",
+      "sha256": "8eed57d6ce2fe30e3a563baa36d7433b8fad157e15eb0b5be803467f2488125a"
+    },
+    {
+      "sprite": "night_pipe",
+      "path": "tiles/night_pipe.png",
+      "sha256": "954f9c7a3416f953635c6b5a75d3773e34a6db8ad85a1082b2b339f794b57a66"
+    },
+    {
+      "sprite": "night_plank",
+      "path": "tiles/night_plank.json",
+      "sha256": "2c67cd550a54a97e0eacba6020ccfadd21dd72fd57fc109ed17e86490d73d01c"
+    },
+    {
+      "sprite": "night_plank",
+      "path": "tiles/night_plank.png",
+      "sha256": "1dc7db57e9ee9433b4ad2a93d9faa0d57350f5350b8e9eb4e65d86513066b204"
+    },
+    {
+      "sprite": "night_plaster",
+      "path": "tiles/night_plaster.json",
+      "sha256": "4073c0edf9afa77f8da3a61d01e68822c75dae1bcb0c1cba96d8b06ae372ab31"
+    },
+    {
+      "sprite": "night_plaster",
+      "path": "tiles/night_plaster.png",
+      "sha256": "7e816de55566536dee4df35b59dfd91fc8fa9f4c2333719ecd00bab4b8437458"
+    },
+    {
+      "sprite": "night_plattan",
+      "path": "tiles/night_plattan.json",
+      "sha256": "4be7f710883b1d95a8115484996fdab39f1d80f18146663584f9be3707a167c6"
+    },
+    {
+      "sprite": "night_plattan",
+      "path": "tiles/night_plattan.png",
+      "sha256": "884473188fe045414496efdb685310e3a790d98c2fe18bdf493750eefa25fbc4"
+    },
+    {
+      "sprite": "night_puddle",
+      "path": "tiles/night_puddle.json",
+      "sha256": "510c2c5eda1c700b94e5b4fcaeb5fe20dbe8ce8a0fbb2adb21520d8af35f753f"
+    },
+    {
+      "sprite": "night_puddle",
+      "path": "tiles/night_puddle.png",
+      "sha256": "e958660cc29181d60f802da8e4cd0e874b803f2fb597e45dcb43d334161c90f9"
+    },
+    {
+      "sprite": "night_room",
+      "path": "tiles/night_room.json",
+      "sha256": "f8add58a1e5a3600d48339e9dc47ad6ba974f04bc35da599a30d6cb33d34fbdc"
+    },
+    {
+      "sprite": "night_room",
+      "path": "tiles/night_room.png",
+      "sha256": "326a174d6a56a0afc8012fc5fc2ac60ace86af2548d8a9987a446380c79a3b6e"
+    },
+    {
+      "sprite": "night_sheet_metal",
+      "path": "tiles/night_sheet_metal.json",
+      "sha256": "6388ba15494bd9af9e694abab97094326ccbc24453d8f17281765a15738a3181"
+    },
+    {
+      "sprite": "night_sheet_metal",
+      "path": "tiles/night_sheet_metal.png",
+      "sha256": "ef3b92d2d360076fc8deb961dc6df55c4aca3d1a373e7a5e2ecb84e163eccd71"
+    },
+    {
+      "sprite": "night_syringes",
+      "path": "tiles/night_syringes.json",
+      "sha256": "fe529bad0f3edc4fd67269065f25db6a9d42c3062d7e74fe7c2c766a891f4cf1"
+    },
+    {
+      "sprite": "night_syringes",
+      "path": "tiles/night_syringes.png",
+      "sha256": "dc8edb6285dbfb1563d4767c944ac4bf6829701c4738838fbe0c2164b491189b"
+    },
+    {
+      "sprite": "night_water",
+      "path": "tiles/night_water.json",
+      "sha256": "066f8db86eceb409d62389b04667e9502cc2fc3f913713fd6cd3d08da965d13d"
+    },
+    {
+      "sprite": "night_water",
+      "path": "tiles/night_water.png",
+      "sha256": "24f4eb65bd6044d1761bf9cab82fd6f60032c537266dd90f43af9926b0c740f7"
+    },
+    {
+      "sprite": "night_wood",
+      "path": "tiles/night_wood.json",
+      "sha256": "f9e3ec44a1d3aa433bd5cac8409aa23e9248c3e74660b5dfe0e63810e9660230"
+    },
+    {
+      "sprite": "night_wood",
+      "path": "tiles/night_wood.png",
+      "sha256": "fecd73eb0bbcfaa610d7e98ac6319895d2758cf11850e8c5ef0093cc5ebb5a92"
+    },
+    {
       "sprite": "pipe",
       "path": "tiles/pipe.json",
       "sha256": "8da86b99459103c04d5d8a28b24864988cc1d1ae1f4198d1de7d2b403031484b"
@@ -1451,6 +2281,16 @@
       "sprite": "plaster",
       "path": "tiles/plaster.png",
       "sha256": "74e829b7de1fe7ddf71064aae595c56b697293f50ecedbd57f74c1a657752a2f"
+    },
+    {
+      "sprite": "plattan",
+      "path": "tiles/plattan.json",
+      "sha256": "5f1a577b6f07fdebfe261ec1e16ebab03421d5c3bec0aaff0b03936bac24e9a1"
+    },
+    {
+      "sprite": "plattan",
+      "path": "tiles/plattan.png",
+      "sha256": "75533eb9c943e514e6ac70e69243988c5b270334ed8a147f359e04b4c1ff5327"
     },
     {
       "sprite": "puddle",
