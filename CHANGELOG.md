@@ -6,29 +6,20 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-
-- Nattstan, still being built, has its third level: Stureplan at two in the morning, 1997. Over Svampen's concrete roof, past the queue of clubbers waiting to be tested, over the bouncer at the velvet rope and through the club's dark dance floor and its lounge, where a VIP room is hidden in which nobody is tested; through the side streets' dark alley and up Birger Jarlsgatan to the club king, who pops champagne corks behind his own rope. A poodle to test, and a house song with a piano riff.
-- Nattstan has its fourth and last level: Finnboda varv at half past four in the morning, the sky paling to dawn. Across the dock basin on the cranes' hooks and up a crane to its jib, down the old slipway over a rusting hull, through the dark hall where the rave goes on (dancers to test, and the spotters' room hidden behind the gallery) and the raid outside, to the rave commission's own chief. A heron on the quay, and an acid techno song with a long build.
-- Nattstan grows to eight levels, played through the night's hours; the first of the four new ones is Gamla stan at eleven in the evening, now its BANA 1: up the church's tower on Riddarholmen, over the canal, along Västerlånggatan's lost tourists to test, up to Stortorget, through the dark lanes behind Tyska kyrkan and down the steps of Mårten Trotzigs gränd to a cellar vault hidden on Österlånggatan, and on Skeppsbron the head of customs with her rubber glove. A swan to test, and a trad jazz shuffle from the cellar clubs.
-- Nattstan's new BANA 3 is Medborgarplatsen and Götgatan at half past twelve: up Götgatsbacken past the bars' queues, through a rock bar or over its roof, across the square and its night bus queue to test, through Söderhallarna's unlit hall (its cold room hidden) or over its roof, through Björns trädgård in the dark, and before Medborgarhuset the city's licensing inspector who shuts the bars. A crow to test, and a Britpop song for closing time.
-- Nattstan's new BANA 4 is Tunnelbanan at one in the morning, the last train north: down the escalator at Medborgarplatsen, along the platform past buskers to test and the live track, through the unlit tunnel riding the last train over the rails, out at Slussen and over the bridge across Söderström and a train parked on it, through Gamla stan's station, and down into T-Centralen's lower hall, where the head of the metro's guards waits. A mouse to test, and a jungle track.
-- Nattstan's new BANA 7 is Polishuset at Kronoberg at three in the morning, where the young from the raves were brought for their tests: down from Kronobergsparken, in at the front desk, along two floors of corridors with the evidence room hidden at the end of one, through the waiting room of the brought-in to test, up the lift to the remand prison's exercise yards on the roof, and down to the courtyard and the police doctor. The police's own sniffer dog to test, and a trip-hop song. Nattstan now has eight levels, and Finnboda varv is BANA 8.
-- Finishing Nattstan brings up the rave commission's own year's report for 1997, which closes by making the unit permanent, and its levels end with a 1990s police van parked past the filling station.
-- Nattstan's streets have more of the night city: neon signs over Stureplan's club, Gamla stan's jazz cellar and Götgatan's rock bar, a taxi in Birger Jarlsgatan's queue, a night bus at Medborgarplatsen, hot dog stands, the tunnelbana's signs at its stations, and a tagger's work on the platform at Slussen.
+## [0.7.4] - 2026-12-02
 
 ### Changed
 
-- All of Nattstan is drawn by the asset factory now: the city's sky, skyline and stone houses and the dawn over Finnboda varv, every tile by night, Plattan's triangles, the cobbles and the tunnelbana's tiles, the escalators, the velvet rope and the police van, and every enemy, boss and citizen there.
 - The animals to test in every level, the singing brothers in Västerhaninge and the small town's low houses behind it are drawn by the asset factory now, and so is the title screen's logo, its letters bevelled.
 
 ### Fixed
 
-- A fine bigger than Blenke's score pops up as the points it actually took, not the whole fine, and with no points to take pops nothing up; SL's chief inspector now quotes the 2500 kronor his fine comes to.
+- A fine bigger than Blenke's score pops up as the points it actually took, not the whole fine, and with no points to take pops nothing up.
 - A world opened that this version of the game doesn't have (Nattstan, while it is still being built) is no longer forgotten in the save when this version saves; its high scores were kept already.
 
 ### Development
 
+- Nattstan (preview, left out of the release) grows to eight levels played through the night's hours: Gamla stan, Sergels torg, Medborgarplatsen, Tunnelbanan, Slussen, Stureplan, Polishuset at Kronoberg and Finnboda varv, each with its citizens, animal, boss and song, the rave commission's year's report at its end, and the night city's scenery (neon signs, taxi, night bus, hot dog stands, metro signs, graffiti); all its art is drawn by the asset factory, and SL's chief inspector at Slussen quotes the 2500 kronor his fine comes to.
 - Asset factory batches 23–32 and three more night tiles delivered and wired up: night tiles by their own sheets (`NIGHT_TILE_SPRITES`, a test holds every night level to tiles that have one), the escalator, the neon sign lettered by its cast entry's `text` (kept in the editor's cast), the city's new scenery in the editor's palette, the logo laid out by `LOGO_SIZE`; every code-drawn stand-in, `NIGHT_COLOURS` and `src/art/drawn.js` deleted. `TODO.md` has no open art orders.
 - `TODO.md` orders the title screen's logo from the asset factory (batch 32) and records batches 23–27 as approved for delivery.
 - `AGENTS.md` keeps only what the code can't say: the file tour and the feature summary are gone, the level rules moved to `.claude/rules/levels.md` (loaded only for level work), and its test rule is the owner's: the related tests, the whole suite at a release.
